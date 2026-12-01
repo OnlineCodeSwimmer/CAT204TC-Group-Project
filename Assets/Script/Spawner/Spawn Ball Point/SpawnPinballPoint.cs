@@ -52,6 +52,7 @@ public class SpawnPinballPoint : MonoBehaviour
         if (!GameManager.instance.TryUseBall()) return;
 
         SpawnBall(transform.position, false);
+        GameManager.instance.ConsumeThrowChanceOnLaunch();
         StartCoroutine(SpawnCooldown());
     }
 

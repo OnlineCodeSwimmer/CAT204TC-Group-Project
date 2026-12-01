@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Reduce Value Add Four Pinballs
   m_EditorClassIdentifier: Assembly-CSharp::ActiveCardData
   cardName: The Tower (Active)
-  description: Reduce pinball value by 50 and gain 4 pinballs
+  description: Reduce pinball value by 5 and gain 4 pinballs
   cardSprite: {fileID: 21300000, guid: 0a25f7b07d2f4a3c81cc4815b2559743, type: 3}
   effectType: 12
-  price: 2
+  price: 3

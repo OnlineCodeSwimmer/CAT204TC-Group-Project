@@ -16,4 +16,4 @@ MonoBehaviour:
   description: Increase pinball value by 30 for this round only
   cardSprite: {fileID: 21300000, guid: a332b81ef8b94edda93e1853c961db2f, type: 3}
   effectType: 14
-  price: 2
+  price: 3

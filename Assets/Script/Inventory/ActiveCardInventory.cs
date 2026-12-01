@@ -50,6 +50,13 @@ public class ActiveCardInventory : MonoBehaviour
             card.SetData(cardData);
             card.isTestCard = false;
             inventoryCard = card;
+
+            GameManager game = GameManager.instance;
+            if (game != null && game.purchaseLog != null)
+            {
+                game.purchaseLog.RecordInventoryEntry(game.currentRound, cardData.cardName, "Active", cardData.description);
+            }
+
             return true;
         }
 

@@ -54,6 +54,7 @@ public class UIManager : MonoBehaviour
     private void FinishOpeningShop()
     {
         shop.SetActive(true);
+        GameManager.instance.UpdateRoundEffectViews(true);
         matrix.SetActive(false);
         RefreshShopCards();
     }
@@ -98,6 +99,7 @@ public class UIManager : MonoBehaviour
     {
         shop.SetActive(false);
         matrix.SetActive(true);
+        GameManager.instance.UpdateRoundEffectViews(false);
         InputSystemManager.instance.inputSystem.UI.Disable();
         InputSystemManager.instance.inputSystem.Player.Enable();
     }

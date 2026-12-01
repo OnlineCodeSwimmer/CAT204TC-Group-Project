@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Spend All Gold For Pinballs
   m_EditorClassIdentifier: Assembly-CSharp::ActiveCardData
   cardName: The Devil (Active)
-  description: Spend all your coins. For every 4 coins spent, gain 1 pinball and
-    increase pinball value by 15
+  description: Spend all your gold. For every 4 gold spent, gain 1 pinball and increase
+    pinball value by 15 until the round ends
   cardSprite: {fileID: 21300000, guid: 2f2a04c17ff347a18a662475ed8b0358, type: 3}
   effectType: 11
-  price: 2
+  price: 3

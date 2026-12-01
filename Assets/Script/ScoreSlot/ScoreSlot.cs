@@ -1,4 +1,6 @@
 using UnityEngine;
+using TMPro;
+
 
 public class ScoreSlot : MonoBehaviour
 {
@@ -29,4 +31,6 @@ public class ScoreSlot : MonoBehaviour
             GameManager.instance.BallReturned(); 
         }
     }
+
+
 }

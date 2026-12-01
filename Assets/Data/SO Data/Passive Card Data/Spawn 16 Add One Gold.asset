@@ -15,5 +15,5 @@ MonoBehaviour:
   cardName: Bonus Surprise
   description: Gain 1 gold for every 16 pinballs enter score slot
   cardSprite: {fileID: 21300000, guid: 4d6ffa10fcea4bf5bf33aca40b9680df, type: 3}
-  price: 6
+  price: 3
   effectType: 14

@@ -17,4 +17,4 @@ MonoBehaviour:
     chance to multiply the score by 1.25x
   cardSprite: {fileID: 21300000, guid: ffe14f47664c455887a73bc74addbaed, type: 3}
   effectType: 2
-  price: 2
+  price: 3

@@ -6,16 +6,19 @@ using UnityEngine.UI;
 public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public ActiveCardData data;
+
+    //Display Imformation Related
     public GameObject descriptionPanel;
     public TMP_Text nameText;
     public TMP_Text descriptionText;
     public Transform cardImage;
+
+    //Sell and Use Panel
     public GameObject sellPanel;
+    public GameObject usePanel;
+    public GameObject cantUsePanel;
 
     private Vector3 originalScale;
-
-    //Save the probability of left pinball when using the card
-    private static float previousLeftBounceChance;
 
     //Record the slot where the first pinball enters in this chance
     private static ScoreSlot boostedScoreSlot;
@@ -48,20 +51,7 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         ResetHover();
     }
 
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-        if (refreshAnimating) return;
-        pricePanel.SetActive(IsShopOffer());
-        cardImage.localScale = originalScale * 1.1f;
-        descriptionPanel.SetActive(true);
-        sellPanel.SetActive(IsTradingOpen() && GetComponentInParent<ActiveCardInventory>() != null);
-    }
 
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        if (refreshAnimating) return;
-        ResetHover();
-    }
 
     private void OnDisable()
     {
@@ -107,12 +97,38 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     }
 
     //Hover Related
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (refreshAnimating) return;
+        pricePanel.SetActive(IsShopOffer());
+        cardImage.localScale = originalScale * 1.1f;
+        descriptionPanel.SetActive(true);
+
+        bool inInventory = GetComponentInParent<ActiveCardInventory>() != null;
+        bool tradingOpen = IsTradingOpen();
+        bool showUsePrompt = inInventory && !tradingOpen;
+        bool canUse = showUsePrompt && CanUseActiveCard();
+
+        sellPanel.SetActive(inInventory && tradingOpen);
+        usePanel.SetActive(canUse);
+        cantUsePanel.SetActive(showUsePrompt && !canUse);
+
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        if (refreshAnimating) return;
+        ResetHover();
+    }
+
     private void ResetHover()
     {
         cardImage.localScale = originalScale;
         descriptionPanel.SetActive(false);
         sellPanel.SetActive(false);
         pricePanel.SetActive(false);
+        usePanel.SetActive(false);
+        cantUsePanel.SetActive(false);
     }
 
     public void OnCardClicked()//Button Event
@@ -136,6 +152,7 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             int price = data.price;
             if (game.gold < price) return;
             if (!inventory.TryAddCard(data, out ActiveCard inventoryCard)) return;
+
             GameFeedback.Instance?.PlayPurchase(this, inventoryCard);
             game.gold -= price;
             GetComponent<Button>().interactable = false;
@@ -151,7 +168,7 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         {
             game.AddGold(2);
         }
-        else if (!game.CanUseActiveCard() || !ApplyEffect())
+        else if (!CanUseActiveCard() || !ApplyEffect())
         {
             return;
         }
@@ -215,7 +232,7 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
                 return true;
 
             case ActiveCardData.EffectType.DoubleScoreCostThrowChance:
-                if (game.throwChance <= 0) return false;
+                if (game.throwChance <= 1) return false;
                 game.throwChance--;
                 game.ScoreCalculating += DoubleThrowChanceScore;
                 game.ThrowChanceEnded += ClearDoubleThrowChanceScore;
@@ -236,12 +253,12 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
                 int goldGroups = game.gold / 4;
                 game.gold = 0;
                 game.pinballNumber += goldGroups;
-                game.pinballScore += goldGroups * 15f;
+                game.ChangeBallValue(goldGroups * 15f, forCurrentRound: true);
                 return true;
 
             case ActiveCardData.EffectType.ReduceValueAddFourPinballs:
-                if (game.pinballScore < 50f) return false;
-                game.pinballScore -= 50f;
+                if (game.pinballScore < 5f) return false;
+                game.pinballScore -= 5f;
                 game.pinballNumber += 4;
                 return true;
 
@@ -297,6 +314,35 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         data = null;
     }
 
+    //Use Related
+    private bool CanUseActiveCard()
+    {
+        GameManager game = GameManager.instance;
+        if (data.effectType == ActiveCardData.EffectType.AddThrowChance && game.IsSingleThrowRound()) return false;
+        if (!CanUsePinballGainEffect(game)) return false;
+        if (data.effectType == ActiveCardData.EffectType.RethrowPinballTenPercent && game.IsCardBallGenerationLimitedThisRound()) return false;
+        bool onlyBoostsThisRoundBallValue = data.effectType == ActiveCardData.EffectType.DoublePinballValue || data.effectType == ActiveCardData.EffectType.AddTemporaryPinballValue30;
+        if (onlyBoostsThisRoundBallValue && game.IsPinballValueFixedThisRound()) return false;
+        return !game.allRoundsFinished && !game.hasStartedThrow && game.pinballNumber > 0 && !game.IsActiveCardUseDisabled();
+    }
+
+    private bool CanUsePinballGainEffect(GameManager game) //Can the Add Ball Card be used?
+    {
+        switch (data.effectType)
+        {
+            case ActiveCardData.EffectType.AddRandomPinballs:
+                return game.CanAddPinballs(1);
+
+            case ActiveCardData.EffectType.DestroyLastPassiveCardAddPinballs:
+                return game.CanAddPinballs(5);
+
+            case ActiveCardData.EffectType.ReduceValueAddFourPinballs:
+                return game.CanAddPinballs(4);
+
+            default:
+                return true;
+        }
+    }
 
     //Card Effect Realted
     //FirstPinballTwentyTimes Card Related
@@ -385,6 +431,8 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     private static void UpdateBoostedSlotMultiplierText(float factor)
     {
         if (boostedScoreSlot == null) return;
+        if (GameManager.instance.IsSlotScoreDisabled(boostedScoreSlot)) return;
+
 
         TMP_Text label = boostedScoreSlot.GetComponentInChildren<TMP_Text>(true);
         if (label != null) label.text = string.Format("{0}x", boostedScoreSlot.multiplier * factor);

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "presentation-finalization.v1",
+  "finalSha256": "cf8915254eaf05d1d511b63a601306d0804b79581a9c87e7807a347c97aa5391",
+  "byteCount": 224656,
+  "packageIntegrity": {
+    "chart_count": 0,
+    "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+    "finding_count": 0,
+    "findings": [],
+    "notes_parts_skipped": 17,
+    "relationship_part_count": 49,
+    "slide_count": 17,
+    "status": "pass",
+    "exitCode": 0,
+    "findingCount": 0,
+    "warnings": []
+  },
+  "presentationLayout": {
+    "finding_count": 0,
+    "findings": [],
+    "font_policy": {
+      "checked_text_script_count": 196,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Noto Sans SC",
+        "等线"
+      ],
+      "observed_font_use_counts": {
+        "Noto Sans SC": 175,
+        "等线": 21
+      },
+      "passed": true,
+      "performed": true
+    },
+    "slide_count": 17,
+    "slide_size_in": [
+      13.3333,
+      7.5
+    ],
+    "warning_count": 0,
+    "warnings": [],
+    "exitCode": 0,
+    "findingCount": 0,
+    "fontPolicy": {
+      "checked_text_script_count": 196,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Noto Sans SC",
+        "等线"
+      ],
+      "observed_font_use_counts": {
+        "Noto Sans SC": 175,
+        "等线": 21
+      },
+      "passed": true,
+      "performed": true
+    }
+  },
+  "fontSelection": {
+    "basis": "reference",
+    "approvedFamilies": [
+      "Noto Sans SC"
+    ],
+    "scriptFonts": {
+      "ea": "等线"
+    },
+    "referenceSha256": "e64b3edce1ed0d111b8079b2c767d987262cae027efe69b5bc195d27c044ae18",
+    "referenceFontsVerifiedInEncodedText": true,
+    "checked_text_script_count": 196,
+    "native_font_rendering_verified": false,
+    "observed_font_families": [
+      "Noto Sans SC",
+      "等线"
+    ],
+    "observed_font_use_counts": {
+      "Noto Sans SC": 175,
+      "等线": 21
+    },
+    "passed": true,
+    "performed": true
+  },
+  "firstPartyImport": {
+    "performed": true,
+    "passed": true,
+    "slideCount": 17,
+    "sha256": "cf8915254eaf05d1d511b63a601306d0804b79581a9c87e7807a347c97aa5391",
+    "runtimeNodeModules": "C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules",
+    "nodeExecutable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe"
+  },
+  "nativeTableArithmetic": {
+    "performed": true,
+    "checked_column_count": 0,
+    "checks": [],
+    "claim_boundary": "Displayed-value arithmetic with rounding tolerance; not source-data verification.",
+    "eligible_table_count": 0,
+    "finding_count": 0,
+    "findings": [],
+    "native_table_count": 0,
+    "passed": true,
+    "schema_version": "presentation-native-table-arithmetic.v1",
+    "skipped_tables": [],
+    "slide_count": 17,
+    "warning_count": 0,
+    "warnings": []
+  },
+  "nativeChartTitles": {
+    "performed": true,
+    "checks": [],
+    "finding_count": 0,
+    "findings": [],
+    "native_chart_count": 0,
+    "native_powerpoint_verified": false,
+    "passed": true,
+    "presentation_sha256": "cf8915254eaf05d1d511b63a601306d0804b79581a9c87e7807a347c97aa5391",
+    "schema_version": "presentation-native-chart-titles.v1",
+    "slide_count": 17,
+    "source_text_emitted": false,
+    "unresolved_linked_title_count": 0
+  },
+  "sourceDerivedPolicyFlags": [
+    "--expected-slide-size-emu",
+    "12192000,6858000",
+    "--validate-bullet-geometry",
+    "--validate-heading-fit",
+    "--cover-role",
+    "none",
+    "--expected-slide-count",
+    "17",
+    "--approved-font-family",
+    "Noto Sans SC",
+    "--approved-script-font",
+    "ea=等线"
+  ],
+  "nativeChartValidation": {
+    "detectedOwnerSlides": [],
+    "detectedChartCount": 0,
+    "targetApplication": "portable",
+    "sourceChartOwnersExplicitlyDeclared": true,
+    "validatorRan": false,
+    "passed": true
+  }
+}

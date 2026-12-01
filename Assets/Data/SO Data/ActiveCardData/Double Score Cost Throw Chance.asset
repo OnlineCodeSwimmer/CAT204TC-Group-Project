@@ -17,4 +17,4 @@ MonoBehaviour:
     chance is consumed
   cardSprite: {fileID: 21300000, guid: 5258e61c89944784b6aa2102fa879921, type: 3}
   effectType: 8
-  price: 2
+  price: 3

@@ -15,5 +15,5 @@ MonoBehaviour:
   cardName: Wave After Wave
   description: For every 40 pegs hit, one additional standard marble is spawned
   cardSprite: {fileID: 21300000, guid: 7003d3ec8d8f43d6a536cef765ce7a82, type: 3}
-  price: 6
+  price: 3
   effectType: 4

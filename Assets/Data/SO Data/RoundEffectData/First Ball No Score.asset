@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 979fe422877336d4a8021190e9e0a73d, type: 3}
+  m_Name: First Ball No Score
+  m_EditorClassIdentifier: Assembly-CSharp::RoundEffectData
+  description: For each throw chance, the first ball that goes in does not score
+  logo: {fileID: 21300000, guid: 8fce478dc14c4312b1cd3dfc722ae88d, type: 3}
+  effectType: 4

@@ -16,4 +16,4 @@ MonoBehaviour:
   description: "Gain 1\u20135 pinballs at random"
   cardSprite: {fileID: 21300000, guid: 21816bc850da4605ab0a652c5e275225, type: 3}
   effectType: 1
-  price: 2
+  price: 3

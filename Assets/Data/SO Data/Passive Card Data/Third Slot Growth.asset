@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: Third Slot Growth
   m_EditorClassIdentifier: Assembly-CSharp::PassiveCardData
   cardName: C++
-  description: When a pinball lands in the third slot from the left or the third
-    slot from the right, its value is permanently increased. The first boost grants
-    +5 points, and each subsequent trigger adds 1 extra point to the increment
+  description: 'Each time a pinball lands in a C slot, gain 5 pinball value for the
+    rest of the round  '
   cardSprite: {fileID: 21300000, guid: dd31c0cfe3ba49c889311d008caf591e, type: 3}
-  price: 6
+  price: 3
   effectType: 11

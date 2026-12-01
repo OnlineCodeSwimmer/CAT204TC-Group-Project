@@ -15,5 +15,5 @@ MonoBehaviour:
   cardName: Magnifying Glass
   description: All score gains are multiplied by 1.5
   cardSprite: {fileID: 21300000, guid: ed29c963c0424cdb9afb8242d81dbc3c, type: 3}
-  price: 6
+  price: 3
   effectType: 15

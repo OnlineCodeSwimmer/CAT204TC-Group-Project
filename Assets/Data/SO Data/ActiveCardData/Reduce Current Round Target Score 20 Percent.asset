@@ -16,4 +16,4 @@ MonoBehaviour:
   description: Reduce the target score by 20% this round
   cardSprite: {fileID: 21300000, guid: c67f231babc24bfdbd27334c60f5c020, type: 3}
   effectType: 15
-  price: 2
+  price: 3

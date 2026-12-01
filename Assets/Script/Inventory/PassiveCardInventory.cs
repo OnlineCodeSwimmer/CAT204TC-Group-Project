@@ -80,6 +80,13 @@ public class PassiveCardInventory : MonoBehaviour
             //Maximum of 7 slots if have DuplicateShopSeventhSlot card
             if (isCapacityCard) UnlockSlot();
 
+            GameManager game = GameManager.instance;
+            if (game != null && game.purchaseLog != null)
+            {
+                PassiveCardData cardData = inventoryCard.data;
+                game.purchaseLog.RecordInventoryEntry(game.currentRound, cardData.cardName, "Passive", cardData.description);
+            }
+
             return true;
         }
 
@@ -112,7 +119,7 @@ public class PassiveCardInventory : MonoBehaviour
     {
         PassiveCardData removedData = card.data;
         Transform freedSlot = card.transform.parent;
-        card.RemoveEffect();
+        if (!card.IsDisabledForRound) card.RemoveEffect();
         purchaseOrder.Remove(card);
         card.RecycleCard();
 
@@ -145,7 +152,7 @@ public class PassiveCardInventory : MonoBehaviour
         int count = 0;
         foreach (PassiveCard card in GetComponentsInChildren<PassiveCard>(true))
         {
-            if (card.data.effectType == effectType) count++;
+            if (!card.IsDisabledForRound && card.data.effectType == effectType) count++;
         }
         return count;
     }

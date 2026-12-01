@@ -16,4 +16,4 @@ MonoBehaviour:
   description: "The first pinball to land in a slot this round scores 20\xD7 points"
   cardSprite: {fileID: 21300000, guid: 91c52b0dc8514530a62e60ff064207ca, type: 3}
   effectType: 0
-  price: 2
+  price: 3

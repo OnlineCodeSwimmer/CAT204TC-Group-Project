@@ -29,14 +29,18 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public TMP_Text priceText;
     //Sell
     public GameObject sellPanel;
-
+    
     //Test
     [HideInInspector] public bool isTestCard;
+
+    //Round Effect Related
+    public bool IsDisabledForRound;
+
+
 
     //Each card stores its own effect state record
     private int pinHitCount;
     private int spawnedPinballCount;
-    private int thirdSlotTriggerCount; // ThirdSlotGrowth PassiveCard will use this
     private ScoreSlot doubleScoreSlot; // RandomDoubleSlot PassiveCard will use this
     private float leftBounceOffset; //RandomLeftBounceChance PassiveCard will use this
     private int activeUnusedThrowCount; //UnusedThrowBonus PassiveCard will use this
@@ -136,7 +140,9 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         if (!PassiveCardInventory.instance.TryAddCard(this, out PassiveCard inventoryCard)) return;
 
         GameFeedback.Instance?.PlayPurchase(this, inventoryCard);
+
         if (!isTestCard) GameManager.instance.ChangeShopGold(-data.price);
+
         GetComponent<Button>().interactable = false;
         cardImage.GetComponent<Image>().color = Color.gray;
         enabled = false;
@@ -188,10 +194,10 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         originalCenterMultiplier = 0f;
         pinHitCount = 0;
         spawnedPinballCount = 0;
-        thirdSlotTriggerCount = 0;
         doubleScoreSlot = null;
         leftBounceOffset = 0f;
         activeUnusedThrowCount = 0;
+        IsDisabledForRound = false;
     }
 
 
@@ -229,6 +235,7 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
                 foreach (ScoreSlot slot in FindObjectsByType<ScoreSlot>(FindObjectsInactive.Include))
                 {
                     slot.multiplier *= 1.5f;
+                    if (GameManager.instance.IsSlotScoreDisabled(slot)) continue;
                     slot.GetComponentInChildren<TMP_Text>(true).text = string.Format("{0}x", slot.multiplier);
                 }
                 break;
@@ -319,6 +326,7 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
                 foreach (ScoreSlot slot in FindObjectsByType<ScoreSlot>(FindObjectsInactive.Include))
                 {
                     slot.multiplier /= 1.5f;
+                    if (GameManager.instance.IsSlotScoreDisabled(slot)) continue;
                     slot.GetComponentInChildren<TMP_Text>(true).text = string.Format("{0}x", slot.multiplier);
                 }
                 break;
@@ -384,11 +392,26 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
                 GameManager.instance.RoundStarted -= ApplyUnusedThrowBonus;
                 GameManager.instance.pinballsPerRound -= activeUnusedThrowCount * 2;
                 GameManager.instance.ChangeBallValue(-activeUnusedThrowCount * 8f);
+                activeUnusedThrowCount = 0;
                 break;
         }
     }
 
+    public void DisableForRound()
+    {
+        IsDisabledForRound = true;
+        RemoveEffect();
+        cardImage.GetComponent<Image>().color = Color.gray;
+    }
 
+    public void RestoreAfterRound()
+    {
+        if (!IsDisabledForRound) return;
+
+        IsDisabledForRound = false;
+        cardImage.GetComponent<Image>().color = Color.white;
+        ApplyEffect();
+    }
 
     //Skill PassiveCard Realted
     //Pinball Hit Pegs Realted
@@ -399,6 +422,7 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         if (pinHitCount < 40) return;
 
         pinHitCount = 0;
+        if (!GameManager.instance.CanGenerateCardBall()) return;
         Flash();
         GameManager.instance.spawnPinballPoint.SpawnExtraBall();
     }
@@ -429,7 +453,7 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         PassiveCard otherCard = null;
         foreach (PassiveCard ownedCard in inventory.GetComponentsInChildren<PassiveCard>(true))
         {
-            if (ownedCard == this || ownedCard.data.effectType != PassiveCardData.EffectType.HalfSidesCenter075) continue;
+            if (ownedCard == this || ownedCard.IsDisabledForRound || ownedCard.data.effectType != PassiveCardData.EffectType.HalfSidesCenter075) continue;
             otherCard = ownedCard;
             break;
         }
@@ -452,6 +476,7 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
             else continue;
 
+            if (GameManager.instance.IsSlotScoreDisabled(slot)) continue;
             slot.GetComponentInChildren<TMP_Text>(true).text = string.Format("{0}x", slot.multiplier);
         }
     }
@@ -462,6 +487,7 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     //RethrowPinball Skill PassiveCard Effect
     private void TryRethrowPinball(ScoreSlot slot)
     {
+        if (!GameManager.instance.CanGenerateCardBall()) return;
         if (Random.value >= 0.05f) return;
         Flash();
         GameManager.instance.spawnPinballPoint.SpawnExtraBall();
@@ -502,8 +528,7 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         if (slot.position != ScoreSlot.SlotPosition.Third) return;
 
-        GameManager.instance.ChangeBallValue(5 + thirdSlotTriggerCount, slot.transform.position);
-        thirdSlotTriggerCount++;
+        GameManager.instance.ChangeBallValue(5f, slot.transform.position, forCurrentRound: true);
         Flash();
     }
 
@@ -518,6 +543,7 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     //PegHitExtraPinball Effect
     private void TrySpawnExtraPinballOnPegHit(Pinball pinball, Collider2D peg)
     {
+        if (!GameManager.instance.CanGenerateCardBall()) return;
         if (Random.value >= 0.03f) return;
 
         Flash();
@@ -546,13 +572,20 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     private void AddPinballOnFirstSlot(ScoreSlot slot)
     {
         if (slot.position != ScoreSlot.SlotPosition.First) return;
-        GameManager.instance.pinballNumber++;
+
+        //Add the ball only after confirming that a ball can be added
+        GameManager game = GameManager.instance;
+        if (!game.CanGenerateCardBall()) return;
+        if (!game.CanAddPinballs(1)) return;
+        game.pinballNumber++;
+
         Flash(CardEffectVisual.BallStock, slot.transform.position);
     }
 
     //PegHitSplitPinball Effect
     public void TrySplitPinball(Pinball pinball, Collider2D peg)
     {
+        if (!GameManager.instance.CanGenerateCardBall()) return;
         if (Random.value >= 0.05f) return;
 
         pinball.Split(peg);

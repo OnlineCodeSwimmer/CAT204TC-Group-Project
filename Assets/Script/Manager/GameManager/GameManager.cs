@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -21,14 +23,20 @@ public class GameManager : MonoBehaviour
     [Header("Pinball Setting")]
     public SpawnPinballPoint spawnPinballPoint;
     public int pinballsPerRound = 8;
-    [HideInInspector] public int pinballNumber;
     [HideInInspector] public int activePinballs;
+    private int remainingPinballs;
+    private int launchedPinballsThisThrow;
+    public int pinballNumber
+    {
+        get { return remainingPinballs; }
+        set { remainingPinballs = Mathf.Min(value, GetPinballStockLimit()); }
+    }
 
     //Throw Chance
     public int throwChancesPerRound = 3;
     [HideInInspector] public int throwChance;
-    private bool hasStartedThrow;
-    public int previousRoundUnusedThrows;
+    public bool hasStartedThrow;
+    [HideInInspector]public int previousRoundUnusedThrows;
 
 
 
@@ -44,8 +52,21 @@ public class GameManager : MonoBehaviour
     public bool firstPinballScored;
 
     //Round Checking
-    private bool allRoundsFinished;
+    public bool allRoundsFinished;
     private int completedRoundScore;
+
+    //Round Effect Realated
+    public RoundEffectData[] roundEffectPool;
+    private List<RoundEffectData> remainingRoundEffects = new List<RoundEffectData>();
+    private RoundEffectData currentRoundEffect;
+    private RoundEffectData nextRoundEffect;
+    private PassiveCard disabledPassiveCard;
+    private bool firstBallScoreBlockedThisThrow;
+    //Round Effect View
+    public RoundEffectView roundEffectView;
+    public RoundEffectView shopRoundEffectView;
+
+
 
 
     //Event
@@ -53,10 +74,12 @@ public class GameManager : MonoBehaviour
     public event System.Action<Pinball, Collider2D> PinballHitPeg;
     public event ScoreCalculationInScoreSlotHandler ScoreCalculationInScoreSlot; 
     public event ScoreCalculationHandler ScoreCalculating; //Triggered upon scoring
+    public event ScoreCalculationHandler PinballValueCalculating;
     public event System.Action RoundStarted;
     public event System.Action RoundEnded;
     public event System.Action<Vector3> PinballSpawned;
     public event System.Action ThrowChanceEnded;
+    public event System.Action ThrowChanceStarted;
     public event GoldCalculationHandler GoldCalculating;
     public event TargetScoreCalculationHandler TargetScoreCalculating;
     public delegate void ScoreCalculationInScoreSlotHandler(ScoreSlot slot, ref float multiplier);
@@ -64,7 +87,8 @@ public class GameManager : MonoBehaviour
     public delegate void GoldCalculationHandler(ref int amount);
     public delegate void TargetScoreCalculationHandler(ref float targetScore);
 
-
+    //Test
+    public RunPurchaseLog purchaseLog;
 
 
     private void Awake()
@@ -87,13 +111,16 @@ public class GameManager : MonoBehaviour
         if (!Mathf.Approximately(slot.multiplier, multiplier))
             GameFeedback.Instance?.Burst(CardEffectVisual.Score, slot.transform.position);
         float scoreBefore = score;
+
         GainScore(GetCurrentPinballScore() * multiplier, slot.transform.position);
         LastPinballAward = score - scoreBefore;
     }
 
     public float GetCurrentPinballScore()
     {
-        return (pinballScore + temporaryPinballScoreBonus) * pinballScoreMultiplier;
+        float value = (pinballScore + temporaryPinballScoreBonus) * pinballScoreMultiplier;
+        PinballValueCalculating?.Invoke(ref value);
+        return value;
     }
 
     public void GainScore(float amount, Vector3? effectPosition = null)
@@ -124,9 +151,17 @@ public class GameManager : MonoBehaviour
         GameFeedback.Instance?.ShowGoldChange(gold - previousGold);
     }
 
-    public void ChangeBallValue(float amount, Vector3? effectPosition = null)
+    public void ChangeBallValue(float amount, Vector3? effectPosition = null, bool forCurrentRound = false)
     {
-        pinballScore += amount;
+        if (forCurrentRound)
+        {
+            temporaryPinballScoreBonus += amount;
+        }
+        else
+        {
+            pinballScore += amount;
+        }
+        
         if (amount <= 0) return;
         // [Jinyang.Li] Ball-value HUD feedback.
         GameFeedback.Instance?.ShowBallValueChange(amount);
@@ -141,36 +176,43 @@ public class GameManager : MonoBehaviour
     }
 
     //Check methods
-    private void CheckRound()
+    public void CheckRound()
     {
         if (allRoundsFinished) return;
 
         ThrowChanceEnded?.Invoke();
 
+
         //If the target is not met but there's still a chance, add more balls and continue the current round.
         if (score < currentTargetScore && throwChance > 0)
         {
-            throwChance--;
-            pinballNumber = pinballsPerRound;
+            PreparePinballsForThrow();
             hasStartedThrow = false;
             return;
         }
 
         RoundEnded?.Invoke(); //Notify Round End
 
+        temporaryPinballScoreBonus = 0f;
 
         completedRoundScore += (int)score;
         bool cleared = score >= currentTargetScore;
         if (!cleared || currentRound >= rounds)
         {
             allRoundsFinished = true;
+            ClearRoundEffect();
+            UpdateRoundEffectViews(false);
             UIManager.instance.ShowResults(completedRoundScore, cleared);
             return;
         }
 
-        AddGold(4);
+        AddGold(6 + throwChance);
+        ClearRoundEffect();
+        //RoundEffect Related
+        DrawRoundEffect();
         UIManager.instance.OpenShop();
     }
+
 
 
     //Enter Next Round
@@ -179,6 +221,7 @@ public class GameManager : MonoBehaviour
         if (!UIManager.instance.shop.activeSelf) return;
         //Reset when entering the next round
         currentRound++;
+        ApplyRoundEffect();
         UpdateTargetScore();
         score = 0f;
         LastPinballAward = 0f;
@@ -192,25 +235,62 @@ public class GameManager : MonoBehaviour
 
         RoundStarted?.Invoke();
 
-        pinballNumber = pinballsPerRound;
+        PreparePinballsForThrow();
 
         UIManager.instance.CloseShop();
         GameFeedback.Instance?.ShowRoundChange();
+
+    }
+
+    //Recycle Realated
+    public void RecycleRoundPinballs()
+    {
+        foreach (Pinball pinball in FindObjectsByType<Pinball>(FindObjectsInactive.Exclude))
+        {
+            PoolManager.instance.Recycle(pinball.gameObject);
+        }
+
+        activePinballs = 0;
+        pinballNumber = 0;
     }
 
 
 
-
-
     //Pinball-related methods 
-    public bool TryUseBall()//
+    public bool TryUseBall()
     {
         if (pinballNumber <= 0 || allRoundsFinished) return false;
 
-        hasStartedThrow = true;
         pinballNumber--;
+        launchedPinballsThisThrow++;
         activePinballs++;
         return true;
+    }
+
+    private void PreparePinballsForThrow()
+    {
+        launchedPinballsThisThrow = 0;
+        pinballNumber = pinballsPerRound;
+    }
+
+
+
+    public bool CanAddPinballs(int amount)
+    {
+        int availableSpace = GetPinballStockLimit() - pinballNumber;
+        return availableSpace >= amount;
+    }
+
+
+    public void ConsumeThrowChanceOnLaunch()
+    {
+        if (hasStartedThrow) return;
+
+        throwChance--;
+
+        ThrowChanceStarted?.Invoke();
+
+        hasStartedThrow = true;
     }
 
     public void BallReturned()
@@ -232,22 +312,18 @@ public class GameManager : MonoBehaviour
         currentRound = 1;
         rounds = targetScores.Length;
         UpdateTargetScore();
-        pinballNumber = pinballsPerRound;
+        PreparePinballsForThrow();
         Pinball.leftBounceChance = 0.5f;
         Pinball.activeLeftBounceOffset = 0f;
 
         throwChance = throwChancesPerRound;
         hasStartedThrow = false;
 
+        InitializeRoundEffectPool();
+        UpdateRoundEffectViews(false);
+
+
     }
-
-
-    //Active Card Related
-    public bool CanUseActiveCard()
-    {
-        return !allRoundsFinished && !hasStartedThrow && pinballNumber > 0;
-    }
-
 
     //Broadcast a notification
     public void NotifyPinballEnteredSlot(ScoreSlot slot)
@@ -265,6 +341,238 @@ public class GameManager : MonoBehaviour
         PinballSpawned?.Invoke(position);
     }
 
+
+    /// <Area>
+    /// Round Effect Realated
+    /// </Area>
+    private void InitializeRoundEffectPool()
+    {
+        List<RoundEffectData.EffectType> effectTypes = new List<RoundEffectData.EffectType>();
+
+        foreach (RoundEffectData effect in roundEffectPool)
+        {
+            if (effectTypes.Contains(effect.effectType)) continue;
+
+            effectTypes.Add(effect.effectType);
+            remainingRoundEffects.Add(effect);
+        }
+    }
+
+    private void DrawRoundEffect()
+    {
+        if (remainingRoundEffects.Count == 0) return;
+
+        int index = Random.Range(0, remainingRoundEffects.Count);
+        nextRoundEffect = remainingRoundEffects[index];
+        remainingRoundEffects.RemoveAt(index);
+    }
+
+    private void ApplyRoundEffect()
+    {
+        if (nextRoundEffect == null) return;
+
+        currentRoundEffect = nextRoundEffect;
+        nextRoundEffect = null;
+
+        //Apply RoundEffect
+        switch (currentRoundEffect.effectType)
+        {
+            case RoundEffectData.EffectType.DisableFourthSlotScore:
+                ScoreCalculationInScoreSlot += DisableSlotScore;
+                SetDisabledSlotText(true);
+                break;
+
+            case RoundEffectData.EffectType.DisableRandomPassiveCard:
+                disabledPassiveCard = PickRandomCardForRoundDisable();
+                if (disabledPassiveCard != null) disabledPassiveCard.DisableForRound();
+                break;
+
+            case RoundEffectData.EffectType.FirstBallNoScore:
+                ResetFirstBallScoreBlock();
+                ScoreCalculationInScoreSlot += BlockFirstBallScore;
+                ThrowChanceEnded += ResetFirstBallScoreBlock;
+                break;
+
+            case RoundEffectData.EffectType.SingleThrow:
+                RoundStarted += SetSingleThrowChance;
+                break;
+
+            case RoundEffectData.EffectType.ThrowCostsGold:
+                ThrowChanceStarted += DeductGoldOnThrowStart;
+                break;
+
+            case RoundEffectData.EffectType.FixedPinballValue15:
+                PinballValueCalculating += SetPinballValueTo15;
+                break;
+        }
+
+       
+    }
+
+    public void UpdateRoundEffectViews(bool shopOpen)
+    {
+        roundEffectView.SetData(shopOpen ? null : currentRoundEffect);
+        shopRoundEffectView.SetData(shopOpen ? nextRoundEffect : null);
+    }
+
+    private void ClearRoundEffect()
+    {
+
+        switch (currentRoundEffect?.effectType)
+        {
+            case RoundEffectData.EffectType.DisableFourthSlotScore:
+                SetDisabledSlotText(false);
+                break;
+
+            case RoundEffectData.EffectType.DisableRandomPassiveCard:
+                if (disabledPassiveCard != null) disabledPassiveCard.RestoreAfterRound();
+                disabledPassiveCard = null;
+                break;
+
+            case RoundEffectData.EffectType.FirstBallNoScore:
+                ScoreCalculationInScoreSlot -= BlockFirstBallScore;
+                ThrowChanceEnded -= ResetFirstBallScoreBlock;
+                break;
+
+            case RoundEffectData.EffectType.SingleThrow:
+                RoundStarted -= SetSingleThrowChance;
+                break;
+
+            case RoundEffectData.EffectType.ThrowCostsGold:
+                ThrowChanceStarted -= DeductGoldOnThrowStart;
+                break;
+
+            case RoundEffectData.EffectType.FixedPinballValue15:
+                PinballValueCalculating -= SetPinballValueTo15;
+                break;
+        }
+
+        currentRoundEffect = null;
+        ScoreCalculationInScoreSlot -= DisableSlotScore;
+    }
+
+    //Disable Slot Score Effect Related
+    private void DisableSlotScore(ScoreSlot slot, ref float multiplier)
+    {
+        if (IsSlotScoreDisabled(slot)) multiplier = 0f;
+    }
+
+    private void SetDisabledSlotText(bool disabled)
+    {
+        foreach (ScoreSlot slot in FindObjectsByType<ScoreSlot>(FindObjectsInactive.Include))
+        {
+            if (!IsSlotScoreDisabled(slot)) continue;
+
+            TMP_Text label = slot.GetComponentInChildren<TMP_Text>(true);
+            label.text = disabled ? "X" : string.Format("{0}x", slot.multiplier);
+        }
+    }
+
+    public bool IsSlotScoreDisabled(ScoreSlot slot)
+    {
+        switch (currentRoundEffect?.effectType)
+        {
+            case RoundEffectData.EffectType.DisableFourthSlotScore:
+                return slot.position == ScoreSlot.SlotPosition.Fourth;
+
+            default:
+                return false;
+        }
+    }
+
+    //DisableRandomPassiveCard Round Effect Related
+    private PassiveCard PickRandomCardForRoundDisable()
+    {
+        List<PassiveCard> candidates = new List<PassiveCard>();
+
+        foreach (PassiveCard card in PassiveCardInventory.instance.GetComponentsInChildren<PassiveCard>(true))
+        {
+            if (card.data.effectType == PassiveCardData.EffectType.DuplicateShopSeventhSlot) continue;
+
+            candidates.Add(card);
+        }
+
+        if (candidates.Count == 0) return null;
+
+        return candidates[Random.Range(0, candidates.Count)];
+    }
+
+    //DisableActiveCards Round Effect Related
+    public bool IsActiveCardUseDisabled()
+    {
+        return currentRoundEffect?.effectType == RoundEffectData.EffectType.DisableActiveCards;
+    }
+
+    //SingleThrow Round Effect Related
+    private void SetSingleThrowChance()
+    {
+        throwChance = 1;
+    }
+
+    public bool IsSingleThrowRound()
+    {
+        return currentRoundEffect?.effectType == RoundEffectData.EffectType.SingleThrow;
+    }
+
+    //FirstBallNoScore round effect related
+    private void BlockFirstBallScore(ScoreSlot slot, ref float multiplier)
+    {
+        if (firstBallScoreBlockedThisThrow) return;
+
+        firstBallScoreBlockedThisThrow = true;
+        multiplier = 0f;
+    }
+
+    
+    private void ResetFirstBallScoreBlock()
+    {
+        firstBallScoreBlockedThisThrow = false;
+    }
+
+    //ThrowCostsGold round effect related
+    private void DeductGoldOnThrowStart()
+    {
+        ChangeShopGold(-Mathf.Clamp(gold, 0, 2));
+    }
+
+    //SixBallLimit round effect related
+    private int GetPinballStockLimit()
+    {
+        if (currentRoundEffect?.effectType == RoundEffectData.EffectType.SixBallLimit)
+        {
+            return 6 - launchedPinballsThisThrow;
+        }
+
+        return int.MaxValue;
+    }
+
+    //BlockCardBallsAfterLaunch round effect related
+    public bool IsCardBallGenerationLimitedThisRound()
+    {
+        return currentRoundEffect?.effectType == RoundEffectData.EffectType.BlockCardBallsAfterLaunch;
+    }
+
+    public bool CanGenerateCardBall()
+    {
+        return !hasStartedThrow || !IsCardBallGenerationLimitedThisRound();
+    }
+
+    //FixedPinballValue15 round effect related
+    private void SetPinballValueTo15(ref float value)
+    {
+        value = 15f;
+    }
+
+    public bool IsPinballValueFixedThisRound()
+    {
+        return currentRoundEffect?.effectType == RoundEffectData.EffectType.FixedPinballValue15;
+    }
+
+
+    /// <Area>
+    /// Round Effect Realated
+    /// </Area>
+
     //Test
     [ContextMenu("Test Pass Round")]
     private void TestPassRound()
@@ -274,13 +582,7 @@ public class GameManager : MonoBehaviour
         UIManager ui = UIManager.instance;
         if (ui.shop.activeSelf || ui.skillCardTest.activeSelf) return;
 
-        foreach (Pinball pinball in FindObjectsByType<Pinball>(FindObjectsInactive.Exclude))
-        {
-            PoolManager.instance.Recycle(pinball.gameObject);
-        }
-
-        activePinballs = 0;
-        pinballNumber = 0;
+        RecycleRoundPinballs();
         score = Mathf.Max(score, currentTargetScore);
         CheckRound();
     }

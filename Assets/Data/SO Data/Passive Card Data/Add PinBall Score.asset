@@ -15,5 +15,5 @@ MonoBehaviour:
   cardName: Magician
   description: When a pinball enters a slot, its value increases by 50
   cardSprite: {fileID: 21300000, guid: 693d066570214129ba8f3be9a91adbe9, type: 3}
-  price: 6
+  price: 3
   effectType: 2

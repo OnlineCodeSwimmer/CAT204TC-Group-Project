@@ -16,5 +16,5 @@ MonoBehaviour:
   description: Reduces the multipliers of the slots at both ends andincreases the
     multiplier of the center slot
   cardSprite: {fileID: 21300000, guid: 53362e19339445c7b24d132179f2626d, type: 3}
-  price: 6
+  price: 3
   effectType: 3
