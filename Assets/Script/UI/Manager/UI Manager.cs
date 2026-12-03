@@ -18,6 +18,7 @@ public class UIManager : MonoBehaviour
     public GameObject matrix;
 
     private bool shopTransitioning;
+    public bool IsShopTransitioning => shopTransitioning;
 
 
     private void Awake()

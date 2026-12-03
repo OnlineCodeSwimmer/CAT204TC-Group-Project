@@ -1,0 +1,29 @@
+{
+    "runId": "87e3013b177f4010a8c8ad3db580c623",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Wave After Wave",
+            "cardType": "Passive",
+            "description": "For every 40 pegs hit, one additional standard marble is spawned"
+        },
+        {
+            "round": 1,
+            "cardName": "Magnifying Glass",
+            "cardType": "Passive",
+            "description": "All score gains are multiplied by 1.5"
+        },
+        {
+            "round": 2,
+            "cardName": "The Adventurer",
+            "cardType": "Passive",
+            "description": "First pinball entering the slot each turn gains ×10 score multiplier."
+        },
+        {
+            "round": 2,
+            "cardName": "The Empress (Active)",
+            "cardType": "Active",
+            "description": "Gain 1–5 pinballs at random"
+        }
+    ]
+}

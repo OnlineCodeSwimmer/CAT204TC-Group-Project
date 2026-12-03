@@ -1,0 +1,71 @@
+{
+    "runId": "2a0fae88ffd9445796d484f29abcdbdb",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Wheel of Fortune (Active)",
+            "cardType": "Active",
+            "description": "Gain coins equal to twice your current coin count, up to 20 coins\n"
+        },
+        {
+            "round": 1,
+            "cardName": "Split in Two",
+            "cardType": "Passive",
+            "description": "Each time a pinball hits a peg, it has a 5% chance to split into two pinballs"
+        },
+        {
+            "round": 1,
+            "cardName": "C++",
+            "cardType": "Passive",
+            "description": "Each time a pinball lands in a C slot, gain 5 pinball value for the rest of the round  "
+        },
+        {
+            "round": 2,
+            "cardName": "Focus",
+            "cardType": "Passive",
+            "description": "Pinballs are more likely to land in the outer slots"
+        },
+        {
+            "round": 2,
+            "cardName": "The Empress (Active)",
+            "cardType": "Active",
+            "description": "Gain 1–5 pinballs at random"
+        },
+        {
+            "round": 3,
+            "cardName": "The Sun (Active)",
+            "cardType": "Active",
+            "description": "Increase pinball value by 30 for this round only"
+        },
+        {
+            "round": 3,
+            "cardName": "Death (Active)",
+            "cardType": "Active",
+            "description": "Destroy the last pinball card you bought, then gain 5 pinballs.\n"
+        },
+        {
+            "round": 4,
+            "cardName": "Capacity Expansion",
+            "cardType": "Passive",
+            "description": "Cards you already own can appear in the shop refresh. Unlocking the seventh card slot , but this card can only be placed in the first six card slots"
+        },
+        {
+            "round": 4,
+            "cardName": "Magician",
+            "cardType": "Passive",
+            "description": "When a pinball enters a slot, its value increases by 50"
+        },
+        {
+            "round": 5,
+            "cardName": "Risk Management",
+            "cardType": "Passive",
+            "description": "Reduces the multipliers of the slots at both ends andincreases the multiplier of the center slot"
+        },
+        {
+            "round": 5,
+            "cardName": "Magician",
+            "cardType": "Passive",
+            "description": "When a pinball enters a slot, its value increases by 50"
+        }
+    ]
+}

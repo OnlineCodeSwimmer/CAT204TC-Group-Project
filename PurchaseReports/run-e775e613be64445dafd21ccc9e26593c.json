@@ -1,0 +1,17 @@
+{
+    "runId": "e775e613be64445dafd21ccc9e26593c",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Risk Management",
+            "cardType": "Passive",
+            "description": "Reduces the multipliers of the slots at both ends andincreases the multiplier of the center slot"
+        },
+        {
+            "round": 1,
+            "cardName": "The Hermit (Active)",
+            "cardType": "Active",
+            "description": "Pinballs that land in a slot this round have a 10% chance to launch again"
+        }
+    ]
+}

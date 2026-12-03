@@ -1,0 +1,59 @@
+{
+    "runId": "69cd3a68679d409ebf38a523e9aebdff",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Endless Life",
+            "cardType": "Passive",
+            "description": "Each hit on a peg has a 3% chance to spawn an additional Pinball"
+        },
+        {
+            "round": 1,
+            "cardName": "Split in Two",
+            "cardType": "Passive",
+            "description": "Each time a pinball hits a peg, it has a 5% chance to split into two pinballs"
+        },
+        {
+            "round": 2,
+            "cardName": "Risk Management",
+            "cardType": "Passive",
+            "description": "Reduces the multipliers of the slots at both ends andincreases the multiplier of the center slot"
+        },
+        {
+            "round": 2,
+            "cardName": "Magician",
+            "cardType": "Passive",
+            "description": "When a pinball enters a slot, its value increases by 50"
+        },
+        {
+            "round": 3,
+            "cardName": "The Magician (Active)",
+            "cardType": "Active",
+            "description": "The first pinball to land in a slot this round scores 20× points"
+        },
+        {
+            "round": 3,
+            "cardName": "The Empress (Active)",
+            "cardType": "Active",
+            "description": "Gain 1–5 pinballs at random"
+        },
+        {
+            "round": 3,
+            "cardName": "Little by Little",
+            "cardType": "Passive",
+            "description": "Each time a pinball hits a peg, it gains 1/20 of the marble's value"
+        },
+        {
+            "round": 4,
+            "cardName": "Gold Rush",
+            "cardType": "Passive",
+            "description": "Gold gains are doubled, but each round's target score increases by 20%."
+        },
+        {
+            "round": 5,
+            "cardName": "The Adventurer",
+            "cardType": "Passive",
+            "description": "First pinball entering the slot each turn gains ×10 score multiplier."
+        }
+    ]
+}

@@ -113,6 +113,27 @@ public static class CodexChangeVerifier
         TarotIconLibrary iconLibrary = Resources.Load<TarotIconLibrary>("TarotIconLibrary");
         Require(iconLibrary != null && iconLibrary.icons.Length >= 21,
             "Tarot icon_0..icon_20 library is missing or incomplete.");
+        MenuAssetLibrary menuAssets = Resources.Load<MenuAssetLibrary>("MenuAssetLibrary");
+        Require(menuAssets != null &&
+                menuAssets.backgroundTexture != null &&
+                menuAssets.buttonTexture != null &&
+                menuAssets.titleTexture != null &&
+                menuAssets.settingsScrollTexture != null &&
+                menuAssets.debuffCards.Length >= 3 &&
+                menuAssets.curseBell != null,
+            "Home/settings/debuff artwork library is missing.");
+        Require(GameSettingsMenu.Instance != null,
+            "Settings popup was not created after the game scene loaded.");
+        bool homeSceneEnabled = false;
+        foreach (EditorBuildSettingsScene scene in EditorBuildSettings.scenes)
+        {
+            if (scene.enabled && scene.path == "Assets/Scenes/HomeScene.unity")
+            {
+                homeSceneEnabled = true;
+                break;
+            }
+        }
+        Require(homeSceneEnabled, "HomeScene is not enabled in Build Settings.");
 
         GameObject[] effectPrefabs = Resources.LoadAll<GameObject>("SkillEffects");
         Require(effectPrefabs.Length >= 20, "Fewer than 20 skill effect prefabs were found.");

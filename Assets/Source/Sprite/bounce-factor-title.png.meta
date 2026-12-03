@@ -1,0 +1,455 @@
+fileFormatVersion: 2
+guid: f437f48105ce1704c90fa61c116f1b9b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2027347779993986546
+    second: bounce-factor-title_0
+  - first:
+      213: 2392061110089730516
+    second: bounce-factor-title_1
+  - first:
+      213: 1677462523917909771
+    second: bounce-factor-title_2
+  - first:
+      213: -2628910024575674076
+    second: bounce-factor-title_3
+  - first:
+      213: -263743239812929082
+    second: bounce-factor-title_4
+  - first:
+      213: 535901378748894006
+    second: bounce-factor-title_5
+  - first:
+      213: -7594574302480275235
+    second: bounce-factor-title_6
+  - first:
+      213: 4754803377312346056
+    second: bounce-factor-title_7
+  - first:
+      213: -5359781675794874771
+    second: bounce-factor-title_8
+  - first:
+      213: 3470264633033290296
+    second: bounce-factor-title_9
+  - first:
+      213: -6663989618165640118
+    second: bounce-factor-title_10
+  - first:
+      213: -297013788250129220
+    second: bounce-factor-title_11
+  - first:
+      213: -7430504457808400110
+    second: bounce-factor-title_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bounce-factor-title_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 263
+        height: 320
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f5e7b68016922c10800000000000000
+      internalID: 2027347779993986546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bounce-factor-title_1
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 159
+        width: 255
+        height: 263
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d9ccebe7ee423120800000000000000
+      internalID: 2392061110089730516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bounce-factor-title_2
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 160
+        width: 446
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0f3826274b874710800000000000000
+      internalID: 1677462523917909771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bounce-factor-title_3
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 160
+        width: 214
+        height: 262
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42914bed24c348bd0800000000000000
+      internalID: -2628910024575674076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bounce-factor-title_4
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 376
+        width: 486
+        height: 461
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c92a07bbeef65cf0800000000000000
+      internalID: -263743239812929082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bounce-factor-title_5
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 164
+        width: 195
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63b48f2f677ef6700800000000000000
+      internalID: 535901378748894006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bounce-factor-title_6
+      rect:
+        serializedVersion: 2
+        x: 1417
+        y: 165
+        width: 184
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd86a50e8e6aa9690800000000000000
+      internalID: -7594574302480275235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bounce-factor-title_7
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 164
+        width: 253
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cfa789ca747cf140800000000000000
+      internalID: 4754803377312346056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bounce-factor-title_8
+      rect:
+        serializedVersion: 2
+        x: 1769
+        y: 160
+        width: 216
+        height: 262
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6e399496fa3e95b0800000000000000
+      internalID: -5359781675794874771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bounce-factor-title_9
+      rect:
+        serializedVersion: 2
+        x: 1976
+        y: 165
+        width: 208
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 832fc882c4bd82030800000000000000
+      internalID: 3470264633033290296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bounce-factor-title_10
+      rect:
+        serializedVersion: 2
+        x: 2167
+        y: 160
+        width: 255
+        height: 261
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a449856efb0c483a0800000000000000
+      internalID: -6663989618165640118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bounce-factor-title_11
+      rect:
+        serializedVersion: 2
+        x: 2409
+        y: 122
+        width: 311
+        height: 325
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbc35f1888bc0ebf0800000000000000
+      internalID: -297013788250129220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bounce-factor-title_12
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 0
+        width: 1926
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211bf5a609b81e890800000000000000
+      internalID: -7430504457808400110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bounce-factor-title_0: 2027347779993986546
+      bounce-factor-title_1: 2392061110089730516
+      bounce-factor-title_10: -6663989618165640118
+      bounce-factor-title_11: -297013788250129220
+      bounce-factor-title_12: -7430504457808400110
+      bounce-factor-title_2: 1677462523917909771
+      bounce-factor-title_3: -2628910024575674076
+      bounce-factor-title_4: -263743239812929082
+      bounce-factor-title_5: 535901378748894006
+      bounce-factor-title_6: -7594574302480275235
+      bounce-factor-title_7: 4754803377312346056
+      bounce-factor-title_8: -5359781675794874771
+      bounce-factor-title_9: 3470264633033290296
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

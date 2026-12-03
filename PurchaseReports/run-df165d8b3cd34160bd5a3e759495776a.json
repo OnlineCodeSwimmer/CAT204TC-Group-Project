@@ -1,0 +1,53 @@
+{
+    "runId": "df165d8b3cd34160bd5a3e759495776a",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Focus",
+            "cardType": "Passive",
+            "description": "Pinballs are more likely to land in the outer slots"
+        },
+        {
+            "round": 1,
+            "cardName": "Judgement (Active)",
+            "cardType": "Active",
+            "description": "Reduce the target score by 20% this round"
+        },
+        {
+            "round": 2,
+            "cardName": "Capacity Expansion",
+            "cardType": "Passive",
+            "description": "Cards you already own can appear in the shop refresh. Unlocking the seventh card slot , but this card can only be placed in the first six card slots"
+        },
+        {
+            "round": 2,
+            "cardName": "Split in Two",
+            "cardType": "Passive",
+            "description": "Each time a pinball hits a peg, it has a 5% chance to split into two pinballs"
+        },
+        {
+            "round": 3,
+            "cardName": "The Tower (Active)",
+            "cardType": "Active",
+            "description": "Reduce pinball value by 5 and gain 4 pinballs"
+        },
+        {
+            "round": 3,
+            "cardName": "Endless Life",
+            "cardType": "Passive",
+            "description": "Each hit on a peg has a 3% chance to spawn an additional Pinball"
+        },
+        {
+            "round": 4,
+            "cardName": "Wave After Wave",
+            "cardType": "Passive",
+            "description": "For every 40 pegs hit, one additional standard marble is spawned"
+        },
+        {
+            "round": 4,
+            "cardName": "Recycle",
+            "cardType": "Passive",
+            "description": "At the end of the round, gain +2 pinballs and +8 pinball value per remaining throw."
+        }
+    ]
+}

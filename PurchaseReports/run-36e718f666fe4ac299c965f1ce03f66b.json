@@ -1,0 +1,35 @@
+{
+    "runId": "36e718f666fe4ac299c965f1ce03f66b",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "The Tower (Active)",
+            "cardType": "Active",
+            "description": "Reduce pinball value by 5 and gain 4 pinballs"
+        },
+        {
+            "round": 1,
+            "cardName": "Recycle",
+            "cardType": "Passive",
+            "description": "At the end of the round, gain +2 pinballs and +8 pinball value per remaining throw."
+        },
+        {
+            "round": 2,
+            "cardName": "C++",
+            "cardType": "Passive",
+            "description": "Each time a pinball lands in a C slot, gain 5 pinball value for the rest of the round  "
+        },
+        {
+            "round": 3,
+            "cardName": "The Adventurer",
+            "cardType": "Passive",
+            "description": "First pinball entering the slot each turn gains ×10 score multiplier."
+        },
+        {
+            "round": 3,
+            "cardName": "Wave After Wave",
+            "cardType": "Passive",
+            "description": "For every 40 pegs hit, one additional standard marble is spawned"
+        }
+    ]
+}

@@ -167,14 +167,21 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         if (IsTradingOpen())
         {
             game.AddGold(2);
+            RecycleCard();
+            return;
         }
         else if (!CanUseActiveCard() || !ApplyEffect())
         {
             return;
         }
 
-        RecycleCard();
-       }
+        // [Jinyang.Li] Active-card consumption effect: flash, gold shards and
+        // recycle only after the disappearance animation completes.
+        if (GameFeedback.Instance != null)
+            GameFeedback.Instance.PlayActiveCardUse(this, RecycleCard);
+        else
+            RecycleCard();
+    }
 
     private bool IsShopOffer()
     {

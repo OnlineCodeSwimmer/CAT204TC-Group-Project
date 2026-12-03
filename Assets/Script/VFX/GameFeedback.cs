@@ -282,6 +282,93 @@ public partial class GameFeedback : MonoBehaviour
         }));
     }
 
+    // [Jinyang.Li] Active-card use feedback: bright flash, slight enlargement,
+    // then the card dissolves into a short gold particle burst.
+    public void PlayActiveCardUse(ActiveCard card, Action onComplete)
+    {
+        if (card == null || card.data == null)
+        {
+            onComplete?.Invoke();
+            return;
+        }
+
+        Canvas.ForceUpdateCanvases();
+        RectTransform ghost = CreateActiveCardGhost(card, out Image border);
+        Vector2 start = ghost.anchoredPosition;
+        CanvasGroup opacity = ghost.gameObject.AddComponent<CanvasGroup>();
+        Image flash = AddImage(Stretch("Active Card Flash", ghost),
+            WithAlpha(EffectWhite, 0f));
+        card.SetPurchaseAnimation(true);
+        StartCoroutine(AnimateActiveCardUse(card, ghost, start, border, opacity,
+            flash, onComplete));
+    }
+
+    private IEnumerator AnimateActiveCardUse(ActiveCard card, RectTransform ghost,
+        Vector2 start, Image border, CanvasGroup opacity, Image flash,
+        Action onComplete)
+    {
+        const float flashDuration = 0.1f;
+        const float dissolveDuration = 0.3f;
+        const int shardCount = 26;
+
+        RectTransform shardRoot = CreateRect("Active Card Gold Shards", layer,
+            Center, start, Vector2.zero);
+        RectTransform[] shards = new RectTransform[shardCount];
+        Image[] shardImages = new Image[shardCount];
+        Vector2[] directions = new Vector2[shardCount];
+        float[] speeds = new float[shardCount];
+        for (int i = 0; i < shardCount; i++)
+        {
+            float angle = i / (float)shardCount * Mathf.PI * 2f +
+                          Random.Range(-0.12f, 0.12f);
+            directions[i] = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+            speeds[i] = Random.Range(105f, 235f);
+            float size = Random.Range(7f, 15f);
+            shards[i] = CreateRect("Gold Shard", shardRoot, Center,
+                Random.insideUnitCircle * 54f, Vector2.one * size);
+            shardImages[i] = AddImage(shards[i],
+                WithAlpha(goldColor, 0f), hardDiamondSprite);
+            shards[i].localRotation = Quaternion.Euler(0f, 0f,
+                Random.Range(0f, 360f));
+        }
+
+        float elapsed = 0f;
+        while (elapsed < flashDuration)
+        {
+            float t = Mathf.Clamp01(elapsed / flashDuration);
+            flash.color = WithAlpha(EffectWhite, Mathf.Lerp(0.82f, 0f, t));
+            ghost.localScale = Vector3.one * Mathf.Lerp(1f, 1.025f, t);
+            elapsed += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        elapsed = 0f;
+        while (elapsed < dissolveDuration)
+        {
+            float t = Mathf.Clamp01(elapsed / dissolveDuration);
+            float eased = t * t * (3f - 2f * t);
+            ghost.localScale = Vector3.one * Mathf.Lerp(1.025f, 1.14f, eased);
+            opacity.alpha = 1f - eased;
+            border.color = WithAlpha(goldColor, Mathf.Lerp(1f, 0f, eased));
+
+            for (int i = 0; i < shards.Length; i++)
+            {
+                shards[i].anchoredPosition += directions[i] *
+                                               (speeds[i] * Time.unscaledDeltaTime);
+                shards[i].localScale = Vector3.one * Mathf.Lerp(1f, 0.2f, eased);
+                shardImages[i].color = WithAlpha(goldColor,
+                    Mathf.Sin(Mathf.Clamp01(t * 1.25f) * Mathf.PI) * 0.86f);
+            }
+
+            elapsed += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        Destroy(shardRoot.gameObject);
+        Destroy(ghost.gameObject);
+        onComplete?.Invoke();
+    }
+
     // [Jinyang.Li] Card sale fade-out animation.
     public void PlaySale(PassiveCard card)
     {

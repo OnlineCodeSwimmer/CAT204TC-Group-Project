@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -65,6 +66,7 @@ public class GameManager : MonoBehaviour
     //Round Effect View
     public RoundEffectView roundEffectView;
     public RoundEffectView shopRoundEffectView;
+    private bool roundIntroPlaying;
 
 
 
@@ -218,7 +220,16 @@ public class GameManager : MonoBehaviour
     //Enter Next Round
     public void NextRound() //Button listening
     {
-        if (!UIManager.instance.shop.activeSelf) return;
+        if (!UIManager.instance.shop.activeSelf || UIManager.instance.IsShopTransitioning ||
+            roundIntroPlaying) return;
+        StartCoroutine(StartNextRoundRoutine());
+    }
+
+    // [Jinyang.Li] Pauses after Next is clicked, presents this round's actual
+    // RoundEffectData, then closes the shop and resumes gameplay.
+    private IEnumerator StartNextRoundRoutine()
+    {
+        roundIntroPlaying = true;
         //Reset when entering the next round
         currentRound++;
         ApplyRoundEffect();
@@ -233,13 +244,25 @@ public class GameManager : MonoBehaviour
 
         firstPinballScored = false; //FirstPinballTenTimes Effect
 
-        RoundStarted?.Invoke();
-
         PreparePinballsForThrow();
 
+        if (currentRoundEffect != null)
+        {
+            Time.timeScale = 0f;
+            RoundDebuffIntro.Show(currentRoundEffect, currentRound, null);
+        }
+        float introStartedAt = Time.unscaledTime;
+        while (RoundDebuffIntro.IsPlaying &&
+               Time.unscaledTime - introStartedAt < 5.2f)
+            yield return null;
+        if (RoundDebuffIntro.IsPlaying)
+            RoundDebuffIntro.ForceStop();
+        Time.timeScale = 1f;
+
+        RoundStarted?.Invoke();
         UIManager.instance.CloseShop();
         GameFeedback.Instance?.ShowRoundChange();
-
+        roundIntroPlaying = false;
     }
 
     //Recycle Realated
