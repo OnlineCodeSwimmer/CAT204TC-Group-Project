@@ -1,0 +1,41 @@
+{
+    "runId": "42e97fbdb03f48deb9f48dacbcaeb06a",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Little by Little",
+            "cardType": "Passive",
+            "description": "Each time a pinball hits a peg, it gains 1/20 of the marble's value"
+        },
+        {
+            "round": 1,
+            "cardName": "Capacity Expansion",
+            "cardType": "Passive",
+            "description": "Cards you already own can appear in the shop refresh. Unlocking the seventh card slot , but this card can only be placed in the first six card slots"
+        },
+        {
+            "round": 2,
+            "cardName": "Death (Active)",
+            "cardType": "Active",
+            "description": "Destroy the last pinball card you bought, then gain 5 pinballs.\n"
+        },
+        {
+            "round": 2,
+            "cardName": "Setting Sail",
+            "cardType": "Passive",
+            "description": "Add 1 pinball"
+        },
+        {
+            "round": 3,
+            "cardName": "C++",
+            "cardType": "Passive",
+            "description": "Each time a pinball lands in a C slot, gain 5 pinball value for the rest of the round  "
+        },
+        {
+            "round": 3,
+            "cardName": "Justice (Active)",
+            "cardType": "Active",
+            "description": "Pinball score is doubled for this throw chance, but one extra throw chance is consumed"
+        }
+    ]
+}

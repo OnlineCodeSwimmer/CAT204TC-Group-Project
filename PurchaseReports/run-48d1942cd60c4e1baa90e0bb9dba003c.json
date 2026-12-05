@@ -1,0 +1,11 @@
+{
+    "runId": "48d1942cd60c4e1baa90e0bb9dba003c",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Endless Life",
+            "cardType": "Passive",
+            "description": "Each hit on a peg has a 3% chance to spawn an additional Pinball"
+        }
+    ]
+}
