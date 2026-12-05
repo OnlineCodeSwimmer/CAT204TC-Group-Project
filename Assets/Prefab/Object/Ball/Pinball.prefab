@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -4593440128022576092}
   - component: {fileID: -8300229046846892917}
   - component: {fileID: 7757942325781678961}
+  - component: {fileID: 1891077736526423427}
   m_Layer: 0
   m_Name: Pinball
   m_TagString: Pinball
@@ -169,3 +170,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69faa57d5535f2343b80407ee99f4d22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ball
+--- !u!114 &1891077736526423427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7931046127450124471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c1ae92513c688b4f969fd0152519a75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BallSound
+  pegHitClip: {fileID: 8300000, guid: be1696dc1f9827145b34161fd39e9a3c, type: 3}

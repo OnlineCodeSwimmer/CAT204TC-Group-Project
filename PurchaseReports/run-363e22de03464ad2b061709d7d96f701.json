@@ -1,0 +1,65 @@
+{
+    "runId": "363e22de03464ad2b061709d7d96f701",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "C++",
+            "cardType": "Passive",
+            "description": "Each time a pinball lands in a C slot, gain 5 pinball value for the rest of the round  "
+        },
+        {
+            "round": 1,
+            "cardName": "Magnifying Glass",
+            "cardType": "Passive",
+            "description": "All score gains are multiplied by 1.5"
+        },
+        {
+            "round": 2,
+            "cardName": "Rank First",
+            "cardType": "Passive",
+            "description": "Each time a pinball enters the first slot on the left or the first slot on the right, gain +1 pinball"
+        },
+        {
+            "round": 2,
+            "cardName": "The Tower (Active)",
+            "cardType": "Active",
+            "description": "Reduce pinball value by 5 and gain 4 pinballs"
+        },
+        {
+            "round": 3,
+            "cardName": "The Star (Active)",
+            "cardType": "Active",
+            "description": "Reduce all target scores by 5%\n"
+        },
+        {
+            "round": 3,
+            "cardName": "Magician",
+            "cardType": "Passive",
+            "description": "When a pinball enters a slot, its value increases by 50"
+        },
+        {
+            "round": 4,
+            "cardName": "Focus",
+            "cardType": "Passive",
+            "description": "Pinballs are more likely to land in the outer slots"
+        },
+        {
+            "round": 4,
+            "cardName": "Capacity Expansion",
+            "cardType": "Passive",
+            "description": "Cards you already own can appear in the shop refresh. Unlocking the seventh card slot , but this card can only be placed in the first six card slots"
+        },
+        {
+            "round": 5,
+            "cardName": "Recycle",
+            "cardType": "Passive",
+            "description": "At the end of the round, gain +2 pinballs and +8 pinball value per remaining throw."
+        },
+        {
+            "round": 5,
+            "cardName": "The Magician (Active)",
+            "cardType": "Active",
+            "description": "The first pinball to land in a slot this round scores 20× points"
+        }
+    ]
+}
