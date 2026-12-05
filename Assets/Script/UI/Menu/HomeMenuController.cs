@@ -23,6 +23,7 @@ public class HomeMenuController : MonoBehaviour
         AudioListener.volume = PlayerPrefs.GetFloat("MasterVolume.v2", 0.8f);
         EnsureHomeCanvas();
         BuildHomePageIfMissing();
+        RemoveLegacyContinueButton();
         BindButtons();
         homeCanvas.gameObject.SetActive(true);
         MenuUI.EnsureEventSystem();
@@ -50,6 +51,7 @@ public class HomeMenuController : MonoBehaviour
         if (this == null || Application.isPlaying) return;
         EnsureHomeCanvas();
         BuildHomePageIfMissing();
+        RemoveLegacyContinueButton();
         if (homeCanvas != null)
             homeCanvas.gameObject.SetActive(false);
         UnityEditor.EditorUtility.SetDirty(this);
@@ -95,8 +97,6 @@ public class HomeMenuController : MonoBehaviour
         Vector2 buttonSize = new Vector2(560f, 166f);
         MenuUI.CreateRawButton("Start Game", root, "START GAME",
             new Vector2(-470f, 94f), buttonSize, buttonTexture, null);
-        MenuUI.CreateRawButton("Continue Game", root, "CONTINUE",
-            new Vector2(-470f, -86f), buttonSize, buttonTexture, null);
         MenuUI.CreateRawButton("Settings", root, "SETTINGS",
             new Vector2(-470f, -266f), buttonSize, buttonTexture, null);
         MenuUI.CreateRawButton("Quit Game", root, "QUIT GAME",
@@ -106,16 +106,10 @@ public class HomeMenuController : MonoBehaviour
     private void BindButtons()
     {
         startButton = FindButton("Start Game");
-        continueButton = FindButton("Continue Game");
         settingsButton = FindButton("Settings");
         quitButton = FindButton("Quit Game");
 
         Bind(startButton, StartGame);
-        continueButton.interactable = false;
-        continueButton.targetGraphic.color = new Color(0.7f, 0.7f, 0.7f, 1f);
-        Text continueText = continueButton.GetComponentInChildren<Text>();
-        if (continueText != null)
-            continueText.color = new Color(0.32f, 0.32f, 0.32f, 0.9f);
         Bind(settingsButton, OpenSettings);
         Bind(quitButton, QuitGame);
     }
@@ -148,9 +142,36 @@ public class HomeMenuController : MonoBehaviour
     private void SetButtonsInteractable(bool interactable)
     {
         if (startButton != null) startButton.interactable = interactable;
-        if (continueButton != null) continueButton.interactable = false;
         if (settingsButton != null) settingsButton.interactable = interactable;
         if (quitButton != null) quitButton.interactable = interactable;
+    }
+
+    // [Jinyang.Li] The project intentionally has no save system, so remove the
+    // unusable Continue button both from runtime and from the editable scene.
+    private void RemoveLegacyContinueButton()
+    {
+        if (continueButton == null && homeCanvas != null)
+        {
+            Transform legacy = homeCanvas.transform.Find("Continue Game");
+            if (legacy != null)
+                continueButton = legacy.GetComponent<Button>();
+        }
+        if (continueButton == null) return;
+
+        GameObject legacyContinue = continueButton.gameObject;
+        continueButton = null;
+        if (Application.isPlaying)
+        {
+            Destroy(legacyContinue);
+        }
+        else
+        {
+#if UNITY_EDITOR
+            DestroyImmediate(legacyContinue);
+            UnityEditor.EditorUtility.SetDirty(this);
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
+#endif
+        }
     }
 
     private static void QuitGame()
