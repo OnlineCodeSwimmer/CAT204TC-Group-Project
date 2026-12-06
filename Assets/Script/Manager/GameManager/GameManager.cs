@@ -97,6 +97,9 @@ public class GameManager : MonoBehaviour
     {
         instance = this;
         InitInAwake();
+        GameSettingsMenu pauseMenu = GameSettingsMenu.Ensure();
+        pauseMenu.EnsurePauseInput();
+        Debug.Log("[Jinyang.Li][PauseMenu] GameManager initialized the pause menu.");
     }
 
 

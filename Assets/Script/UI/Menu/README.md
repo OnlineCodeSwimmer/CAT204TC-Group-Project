@@ -2,8 +2,9 @@
 
 All scripts and edits in this folder are maintained by `[Jinyang.Li]`.
 
-- `HomeMenuController.cs`: new `HomeScene` title screen, Start, disabled
-  Continue, Settings and Quit actions. `Home Canvas` is stored in the scene and
+- `HomeMenuController.cs`: new `HomeScene` title screen with Start, Settings and
+  Quit actions. The project has no save system, so no Continue button is shown.
+  `Home Canvas` is stored in the scene and
   disabled by default; first opening the scene in the editor generates its child
   UI once so it can then be repositioned directly in the Hierarchy. Save the
   scene after the first generation.

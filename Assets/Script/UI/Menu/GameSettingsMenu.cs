@@ -71,17 +71,24 @@ public class GameSettingsMenu : MonoBehaviour
     private void OnEnable()
     {
         if (Application.isPlaying)
-        {
-            pauseAction = new InputAction("Pause Menu", InputActionType.Button);
-            pauseAction.AddBinding("<Keyboard>/escape");
-            pauseAction.performed += OnPausePressed;
-            pauseAction.Enable();
-            Debug.Log("[Jinyang.Li][PauseMenu] Escape action enabled.");
-        }
+            EnsurePauseInput();
 #if UNITY_EDITOR
         if (!Application.isPlaying)
             UnityEditor.EditorApplication.delayCall += BuildEditorLayout;
 #endif
+    }
+
+    // [Jinyang.Li] Can be called by a scene-level manager to guarantee that the
+    // Escape action exists even if this persistent object was created late.
+    public void EnsurePauseInput()
+    {
+        if (!Application.isPlaying || pauseAction != null) return;
+
+        pauseAction = new InputAction("Pause Menu", InputActionType.Button);
+        pauseAction.AddBinding("<Keyboard>/escape");
+        pauseAction.performed += OnPausePressed;
+        pauseAction.Enable();
+        Debug.Log("[Jinyang.Li][PauseMenu] Escape action enabled.");
     }
 
     private void OnDisable()
@@ -322,6 +329,10 @@ public class GameSettingsMenu : MonoBehaviour
 
     private void ReturnToHome()
     {
+        // The settings object survives scene changes, so close its Canvas before
+        // loading the title screen or the scroll remains visible over HomeScene.
+        if (open) Close();
+        else if (settingsCanvas != null) settingsCanvas.gameObject.SetActive(false);
         Time.timeScale = 1f;
         SceneManager.LoadScene(HomeSceneName);
     }
