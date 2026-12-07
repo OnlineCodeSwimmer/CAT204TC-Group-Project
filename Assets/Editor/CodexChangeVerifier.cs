@@ -61,14 +61,14 @@ public static class CodexChangeVerifier
         if (!shopOpened && elapsed > 0.75d)
         {
             shopOpened = true;
-            UIManager.instance.OpenShop();
+            InGameUIManager.instance.OpenShop();
             return;
         }
 
         if (shopOpened && !secondRefreshStarted && elapsed > 1.6d)
         {
             secondRefreshStarted = true;
-            UIManager ui = UIManager.instance;
+            InGameUIManager ui = InGameUIManager.instance;
             BuyActiveCardOnShelf();
             int goldBefore = GameManager.instance.gold;
             Button refresh = GameObject.Find("Refresh").GetComponent<Button>();
@@ -98,16 +98,15 @@ public static class CodexChangeVerifier
             ? "PASS\nVisual effects, score feedback, shop layout, active purchases and shared refresh were verified.\n"
             : "FAIL\n" + string.Join("\n", Failures) + "\n";
         File.WriteAllText(ResultPath, report);
-        Debug.Log("[CodexChangeVerifier]\n" + report);
         EditorApplication.Exit(Failures.Count == 0 ? 0 : 1);
     }
 
     private static void Validate()
     {
         Require(GameFeedback.Instance != null, "GameFeedback.Instance is missing.");
-        Require(UIManager.instance != null, "UIManager.instance is missing.");
-        Require(UIManager.instance?.shopSkillCardPool != null, "ShopSkillCardPool is missing.");
-        Require(UIManager.instance?.shopActiveCardPool != null, "Active-card shop pool is missing.");
+        Require(InGameUIManager.instance != null, "InGameUIManager.instance is missing.");
+        Require(InGameUIManager.instance?.shopSkillCardPool != null, "ShopSkillCardPool is missing.");
+        Require(InGameUIManager.instance?.shopActiveCardPool != null, "Active-card shop pool is missing.");
         Require(GameFeedback.Instance?.GetComponent<Canvas>() != null, "GameFeedback Canvas is missing.");
         Require(Resources.Load<Material>("SkillEffects/Effect_Glow") != null, "Effect_Glow material is missing.");
         TarotIconLibrary iconLibrary = Resources.Load<TarotIconLibrary>("TarotIconLibrary");
@@ -140,10 +139,10 @@ public static class CodexChangeVerifier
         foreach (GameObject prefab in effectPrefabs)
             Require(prefab.GetComponent<ParticleSystem>() != null, prefab.name + " has no ParticleSystem.");
 
-        if (UIManager.instance?.shopSkillCardPool == null || GameFeedback.Instance == null)
+        if (InGameUIManager.instance?.shopSkillCardPool == null || GameFeedback.Instance == null)
             return;
 
-        Transform pool = UIManager.instance.shopSkillCardPool.transform;
+        Transform pool = InGameUIManager.instance.shopSkillCardPool.transform;
         List<PassiveCard> cards = new List<PassiveCard>();
         foreach (PassiveCard card in pool.GetComponentsInChildren<PassiveCard>(false))
         {
@@ -293,7 +292,7 @@ public static class CodexChangeVerifier
 
     private static void BuyActiveCardOnShelf()
     {
-        ShopSkillCardPool pool = UIManager.instance.shopActiveCardPool;
+        ShopSkillCardPool pool = InGameUIManager.instance.shopActiveCardPool;
         ActiveCard[] offers = pool.GetComponentsInChildren<ActiveCard>(false);
         Require(offers.Length == pool.activeOfferCount, "The active shop did not fill its offer slots.");
         if (offers.Length == 0) return;
@@ -337,7 +336,7 @@ public static class CodexChangeVerifier
     // [Jinyang.Li] Regression check for the second active-card shop refresh.
     private static void ValidateActiveCardRefresh()
     {
-        ShopSkillCardPool activePool = UIManager.instance?.shopActiveCardPool;
+        ShopSkillCardPool activePool = InGameUIManager.instance?.shopActiveCardPool;
         if (activePool == null) return;
 
         HorizontalLayoutGroup layout = activePool.GetComponent<HorizontalLayoutGroup>();

@@ -12,8 +12,22 @@ public class PoolManager : MonoBehaviour
 
     public void Awake()
     {
-        instance = this;
+        InitInstance();
     }
+
+
+    private void InitInstance()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
 
 
     public GameObject Get(GameObject prefab)

@@ -191,7 +191,7 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     //Trading Related
     private bool IsTradingOpen()
     {
-        UIManager ui = UIManager.instance;
+        InGameUIManager ui = InGameUIManager.instance;
         return (ui.shop.activeInHierarchy || ui.skillCardTest.activeInHierarchy);
     }
 

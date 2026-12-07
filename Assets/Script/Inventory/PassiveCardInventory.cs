@@ -23,8 +23,10 @@ public class PassiveCardInventory : MonoBehaviour
 
     private void Awake()
     {
-        instance = this;
+        InitInstance();
     }
+
+
 
 
     public bool TryAddCard(PassiveCard card)
@@ -96,7 +98,7 @@ public class PassiveCardInventory : MonoBehaviour
     //Sell and Remove Card
     public void SellCard(PassiveCard card)
     {
-        if (!UIManager.instance.shop.activeInHierarchy && !UIManager.instance.skillCardTest.activeInHierarchy) return;
+        if (!InGameUIManager.instance.shop.activeInHierarchy && !InGameUIManager.instance.skillCardTest.activeInHierarchy) return;
 
         GameFeedback.Instance?.PlaySale(card);
         RemoveOwnedCard(card);
@@ -157,7 +159,17 @@ public class PassiveCardInventory : MonoBehaviour
         return count;
     }
 
+    //Init Related
+    private void InitInstance()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
 
+        instance = this;
+    }
 
 }
 

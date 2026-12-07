@@ -2,9 +2,9 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class UIManager : MonoBehaviour
+public class InGameUIManager : MonoBehaviour
 {
-    public static UIManager instance;
+    public static InGameUIManager instance;
 
     //Game Object
     [Header("UI GameObject")]
@@ -18,12 +18,14 @@ public class UIManager : MonoBehaviour
     public GameObject matrix;
 
     private bool shopTransitioning;
+
+    // [Jinyang.Li] add Varible
     public bool IsShopTransitioning => shopTransitioning;
 
 
     private void Awake()
     {
-        instance = this; 
+        InitInstance();
     }
 
 
@@ -155,5 +157,17 @@ public class UIManager : MonoBehaviour
         InputSystemManager.instance.inputSystem.UI.SwitchPage.started -= OpenTestCardPool;
     }
 
+
+    //Init Related
+    private void InitInstance()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+    }
 
 }

@@ -87,7 +87,9 @@ public partial class GameFeedback : MonoBehaviour
 
     private void Awake()
     {
-        Instance = this;
+        InitInstance();
+        if (Instance != this) return;
+
         glowParticleMaterial = Resources.Load<Material>("SkillEffects/Effect_Glow");
         CreateHardEdgeMaterials();
         layer = Stretch("Gameplay Feedback", transform);
@@ -108,6 +110,17 @@ public partial class GameFeedback : MonoBehaviour
                     break;
             }
         }
+    }
+
+    private void InitInstance()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
     }
 
     private void Start()

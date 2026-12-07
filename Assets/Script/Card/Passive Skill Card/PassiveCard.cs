@@ -68,7 +68,7 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         //Display Price
         pricePanel.SetActive(!isTestCard && GetComponentInParent<PassiveCardInventory>() == null && GetComponent<Button>().interactable);
         //Sell Related
-        sellPanel.SetActive((UIManager.instance.shop.activeInHierarchy || UIManager.instance.skillCardTest.activeInHierarchy) && GetComponentInParent<PassiveCardInventory>() != null);
+        sellPanel.SetActive((InGameUIManager.instance.shop.activeInHierarchy || InGameUIManager.instance.skillCardTest.activeInHierarchy) && GetComponentInParent<PassiveCardInventory>() != null);
     }
 
     public void OnPointerExit(PointerEventData eventData)

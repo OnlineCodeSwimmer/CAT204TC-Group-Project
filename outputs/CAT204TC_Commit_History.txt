@@ -1,0 +1,64 @@
+﻿Git Commit History
+CAT204TC Group Project | main @ f052bee | 60 commits
+
+Commit | Date | Author | Subject
+f052bee | 2026-12-03 | sirens0 | Effect2
+82f7306 | 2026-12-01 | OnlineCodeSwimmer | 2026/12/1
+03cdcaa | 2026-11-25 | OnlineCodeSwimmer | Merge origin/Jinyang.Li effect fixes into main
+cef97c7 | 2026-11-25 | OnlineCodeSwimmer | 2026/11/25
+0e0c291 | 2026-11-24 | sirens0 | Effect fix
+c82a8f2 | 2026-11-24 | OnlineCodeSwimmer | Merge latest origin/Jinyang.Li into main
+91f6546 | 2026-11-24 | sirens0 | Effects Change
+5dc26c6 | 2026-11-23 | sirens0 | Debug
+051b28b | 2026-11-23 | sirens0 | Merge main and restore gameplay effects
+2865007 | 2026-11-23 | OnlineCodeSwimmer | Merge origin/Jinyang.Li into main
+62b2427 | 2026-11-23 | OnlineCodeSwimmer | 2027/11/23
+e392bb7 | 2026-11-23 | sirens0 | UI和特效
+2244ad0 | 2026-11-20 | sirens0 | UI/Effect-1
+043bc70 | 2026-11-18 | OnlineCodeSwimmer | 2026/11/18
+6a45fbb | 2026-11-17 | sirens0 | 基础功能/特效架构/结算画面
+0fc901b | 2026-11-16 | OnlineCodeSwimmer | 2026/11/16
+55eec94 | 2026-11-16 | OnlineCodeSwimmer | 2026/11/16
+b9d59cd | 2026-11-16 | OnlineCodeSwimmer | Merge pull request #21 from OnlineCodeSwimmer/main
+c26549e | 2026-11-16 | OnlineCodeSwimmer | Merge pull request #20 from OnlineCodeSwimmer/Tian
+619240a | 2026-11-16 | OnlineCodeSwimmer | Merge pull request #19 from OnlineCodeSwimmer/main
+4d50839 | 2026-11-16 | OnlineCodeSwimmer | Merge pull request #18 from OnlineCodeSwimmer/Tian
+c1f09f3 | 2026-11-16 | OnlineCodeSwimmer | Merge pull request #17 from OnlineCodeSwimmer/main
+e25086b | 2026-11-16 | OnlineCodeSwimmer | Merge pull request #16 from OnlineCodeSwimmer/Jinyang.Li
+301f5ce | 2026-11-16 | OnlineCodeSwimmer | Merge pull request #15 from OnlineCodeSwimmer/main
+397f7cf | 2026-11-13 | OnlineCodeSwimmer | Merge pull request #14 from OnlineCodeSwimmer/main
+89c3e15 | 2026-11-13 | OnlineCodeSwimmer | Merge pull request #13 from OnlineCodeSwimmer/Tian
+7cf1ec2 | 2026-11-13 | OnlineCodeSwimmer | Merge pull request #12 from OnlineCodeSwimmer/main
+3fd4a2e | 2026-11-13 | OnlineCodeSwimmer | Merge pull request #11 from OnlineCodeSwimmer/Jinyang.Li
+89cd920 | 2026-11-13 | OnlineCodeSwimmer | Merge pull request #10 from OnlineCodeSwimmer/main
+7a0f3eb | 2026-11-13 | OnlineCodeSwimmer | 2026/11/13
+0ee0680 | 2026-11-03 | sirens0 | 创建目录
+8a08522 | 2026-11-03 | sirens0 | Merge pull request #9 from OnlineCodeSwimmer/main
+40fc271 | 2026-11-03 | OnlineCodeSwimmer | 321
+69e0c98 | 2026-11-03 | OnlineCodeSwimmer | 1
+8ef84ff | 2026-11-03 | OnlineCodeSwimmer | Merge branch 'main' of https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project
+2b694f4 | 2026-11-03 | OnlineCodeSwimmer | Merge pull request #8 from OnlineCodeSwimmer/Jinyang.Li
+c89e474 | 2026-11-03 | sirens0 | Test
+9e27d89 | 2026-11-03 | OnlineCodeSwimmer | 1
+a4e15f2 | 2026-11-03 | OnlineCodeSwimmer | 2026/6/10
+43716c2 | 2026-11-02 | OnlineCodeSwimmer | 2026/11/2
+cb50027 | 2026-11-02 | OnlineCodeSwimmer | Merge pull request #7 from OnlineCodeSwimmer/main
+1a2b2a8 | 2026-11-02 | OnlineCodeSwimmer | Merge pull request #6 from OnlineCodeSwimmer/Tian
+735bdd6 | 2026-11-02 | OnlineCodeSwimmer | Resolve CardTesting log conflict with main
+9c6ff7c | 2026-11-02 | OnlineCodeSwimmer | 2026/6/10
+5c74c96 | 2026-11-02 | Tissue778 | Update CardTesting.cs
+cbc42f2 | 2026-11-02 | Tissue778 | Merge pull request #5 from OnlineCodeSwimmer/main
+592bcea | 2026-11-02 | OnlineCodeSwimmer | Test
+f952991 | 2026-11-02 | OnlineCodeSwimmer | Merge pull request #4 from OnlineCodeSwimmer/Tian
+e7c7bba | 2026-11-02 | Tissue778 | Merge pull request #3 from OnlineCodeSwimmer/main
+a85c13f | 2026-11-02 | Tissue778 | 2026/11/2
+8c7b1d3 | 2026-11-02 | OnlineCodeSwimmer | Merge pull request #2 from OnlineCodeSwimmer/Tian
+e8ae947 | 2026-11-02 | OnlineCodeSwimmer | Merge pull request #1 from OnlineCodeSwimmer/main
+1fbebdb | 2026-11-02 | OnlineCodeSwimmer | 2026/11/2
+5b2ffa7 | 2026-11-02 | OnlineCodeSwimmer | 2026/11/2
+ffa18e1 | 2026-10-30 | OnlineCodeSwimmer | 2026/10/30
+dda0e32 | 2026-10-30 | OnlineCodeSwimmer | 2026/10/30
+32d57bf | 2026-10-26 | OnlineCodeSwimmer | 2026/10/26
+f7b6560 | 2026-09-09 | OnlineCodeSwimmer | 2026/9/9
+7203818 | 2026-09-09 | OnlineCodeSwimmer | 2026/9/9
+294b3ec | 2026-09-09 | OnlineCodeSwimmer | Initial commit

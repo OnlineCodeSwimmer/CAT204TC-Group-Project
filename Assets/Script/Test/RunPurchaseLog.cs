@@ -55,7 +55,6 @@ public class RunPurchaseLog : MonoBehaviour
         {
             Directory.CreateDirectory(folder);
             File.WriteAllText(path, JsonUtility.ToJson(report, true));
-            Debug.Log("Inventory report saved to " + path);
         }
         catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
         {

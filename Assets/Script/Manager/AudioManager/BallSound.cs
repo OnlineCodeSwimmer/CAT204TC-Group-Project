@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class BallSound : MonoBehaviour
 {
-    public AudioClip pegHitClip; // 撞击钉子的音效
-    private int comboCount = 0;  // 当前连击数
+    public AudioClip pegHitClip; // Added by Yixiao Tian: Peg hit sound effect.
+    private int comboCount = 0;  // Added by Yixiao Tian: Current combo count.
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // 只有撞到 Tag 为 "Peg" 的物体才触发连击升调
+        // Added by Yixiao Tian: Only hits on objects tagged "Peg" advance the combo pitch.
         {
             if (other.CompareTag("Peg"))
             {
@@ -20,13 +20,13 @@ public class BallSound : MonoBehaviour
         }
     }
 
-    // 弹珠重新激活（或新一轮发射）时自动重置连击音高
+    // Added by Yixiao Tian: Reset combo pitch progression when the pinball is reactivated or launched for a new round.
     private void OnEnable()
     {
         comboCount = 0;
     }
 
-    // 如果你的弹珠每回合不销毁也不隐藏，在出界脚本里调用此方法重置
+    // Added by Yixiao Tian: Call this from the out-of-bounds script if the pinball stays active between rounds.
     public void ResetCombo()
     {
         comboCount = 0;
