@@ -139,7 +139,10 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
         if (isTestCard)
         {
-            inventory.TryAddCard(data);
+            // [Jinyang.Li] Test-pool cards take the same purchase flight as the shop:
+            // the card rotates out of the pool and into the slot it actually lands in.
+            if (!inventory.TryAddCard(data, out ActiveCard testInventoryCard)) return;
+            GameFeedback.Instance?.PlayPurchase(this, testInventoryCard);
             return;
         }
 

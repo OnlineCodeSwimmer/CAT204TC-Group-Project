@@ -841,7 +841,13 @@ public partial class GameFeedback : MonoBehaviour
         Image backdrop = AddImage(screen, new Color(Ink.r, Ink.g, Ink.b, 0.97f));
         backdrop.raycastTarget = true;
 
-        RectTransform panel = CreateRect("Tarot Reading", screen, Center, new Vector2(0f, 4f),
+        // [Jinyang.Li] Oversized verdict word above the results card. Win and loss reuse the
+        // same tarot art, so the outcome has to be readable before anything else.
+        AddText(screen, cleared ? "VICTORY" : "DEFEAT", 126f,
+            cleared ? BrightGold : new Color(0.56f, 0.55f, 0.53f),
+            Center, new Vector2(0f, 466f), new Vector2(1240f, 170f));
+
+        RectTransform panel = CreateRect("Tarot Reading", screen, Center, new Vector2(0f, -44f),
             new Vector2(1120f, 790f));
         AddImage(panel, Parchment);
         AddBorder(panel, Gold, 5f);
@@ -901,6 +907,16 @@ public partial class GameFeedback : MonoBehaviour
         Button quit = AddButton(panel, "QUIT GAME", 154f, Crimson, Parchment);
         quit.onClick.AddListener(QuitGame);
         AddDiamond(panel, Center, new Vector2(0f, -331f), 16f, Gold);
+
+        // [Jinyang.Li] A cleared run already has the golden edge flow running from the
+        // target-reached moment. Move that one under the results screen instead of stacking a
+        // second flow, then put it behind the card so the panel stays readable.
+        if (cleared)
+        {
+            if (activeEdgeFlow != null) activeEdgeFlow.SetParent(screen, false);
+            else PlayTargetEdgeFlow(screen);
+            if (activeEdgeFlow != null) activeEdgeFlow.SetSiblingIndex(1);
+        }
 
         CanvasGroup reveal = screen.gameObject.AddComponent<CanvasGroup>();
         reveal.alpha = 0f;
@@ -1271,12 +1287,13 @@ public partial class GameFeedback : MonoBehaviour
     }
 
     // [Jinyang.Li] Golden screen-edge flow when the target score is reached.
-    private void PlayTargetEdgeFlow()
+    private void PlayTargetEdgeFlow(RectTransform parent = null)
     {
         targetCelebrated = true;
-        RectTransform edge = Stretch("Target Reached - Golden Edge Flow", layer);
+        RectTransform edge = Stretch("Target Reached - Golden Edge Flow", parent != null ? parent : layer);
         edge.SetAsFirstSibling();
         activeEdgeFlow = edge;
+        Canvas.ForceUpdateCanvases();
 
         Image[] rules =
         {
