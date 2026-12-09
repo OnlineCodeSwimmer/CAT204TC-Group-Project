@@ -415,31 +415,19 @@ public partial class GameFeedback : MonoBehaviour
     }
 
     // [Jinyang.Li] Bright overlay flash when a passive card activates.
+    // [Jinyang.Li] Passive-card skill trigger. The card changes colour through its own
+    // material (_BaseColor -> _FlashColor, driven by _FlashAmount) instead of drawing a
+    // white overlay on top of the artwork.
     public void FlashCard(PassiveCard card)
     {
-        RectTransform art = (RectTransform)card.cardImage;
-        const string flashName = "Card Skill Flash";
-        if (art.Find(flashName) != null) return;
-        Image flash = AddImage(Stretch(flashName, art), Color.clear);
-        StartCoroutine(AnimateSkillFlash(card, flash));
-    }
+        if (card == null || card.cardImage == null) return;
 
-    private IEnumerator AnimateSkillFlash(PassiveCard card, Image flash)
-    {
-        yield return null;
-        CanvasGroup purchase = card.GetComponent<CanvasGroup>();
-        while (card.isActiveAndEnabled && purchase != null && purchase.alpha == 0f)
-            yield return null;
+        Image art = card.cardImage.GetComponent<Image>();
+        if (art == null) return;
 
-        const float duration = 0.34f;
-        float elapsed = 0f;
-        while (card.isActiveAndEnabled && elapsed < duration)
-        {
-            flash.color = WithAlpha(EffectWhite, Mathf.Sin(elapsed / duration * Mathf.PI) * 0.58f);
-            yield return null;
-            elapsed += Time.unscaledDeltaTime;
-        }
-        Destroy(flash.gameObject);
+        CardFlashDriver driver = card.GetComponent<CardFlashDriver>();
+        if (driver == null) driver = card.gameObject.AddComponent<CardFlashDriver>();
+        driver.Play(art, Ivory, 0.34f);
     }
 
     // [Jinyang.Li] General world-space impact burst for score, gold, split and

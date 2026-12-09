@@ -1,0 +1,53 @@
+{
+    "runId": "ff3139598da7477cb3cecabbd39b5f0c",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Wave After Wave",
+            "cardType": "Passive",
+            "description": "For every 40 pegs hit, one additional standard marble is spawned"
+        },
+        {
+            "round": 1,
+            "cardName": "The Adventurer",
+            "cardType": "Passive",
+            "description": "First pinball entering the slot each turn gains ×10 score multiplier."
+        },
+        {
+            "round": 1,
+            "cardName": "C++",
+            "cardType": "Passive",
+            "description": "Each time a pinball lands in a C slot, gain 5 pinball value for the rest of the round  "
+        },
+        {
+            "round": 1,
+            "cardName": "Split in Two",
+            "cardType": "Passive",
+            "description": "Each time a pinball hits a peg, it has a 5% chance to split into two pinballs"
+        },
+        {
+            "round": 1,
+            "cardName": "The Magician (Active)",
+            "cardType": "Active",
+            "description": "The first pinball to land in a slot this round scores 20× points"
+        },
+        {
+            "round": 1,
+            "cardName": "The Tower (Active)",
+            "cardType": "Active",
+            "description": "Reduce pinball value by 5 and gain 4 pinballs"
+        },
+        {
+            "round": 1,
+            "cardName": "Recycle",
+            "cardType": "Passive",
+            "description": "At the end of the round, gain +2 pinballs and +8 pinball value per remaining throw."
+        },
+        {
+            "round": 1,
+            "cardName": "Rank First",
+            "cardType": "Passive",
+            "description": "Each time a pinball enters the first slot on the left or the first slot on the right, gain +1 pinball"
+        }
+    ]
+}
