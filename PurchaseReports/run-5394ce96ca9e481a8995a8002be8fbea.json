@@ -1,0 +1,23 @@
+{
+    "runId": "5394ce96ca9e481a8995a8002be8fbea",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Windfall",
+            "cardType": "Passive",
+            "description": "Slot Multiplier ×1.5"
+        },
+        {
+            "round": 1,
+            "cardName": "Risk Management",
+            "cardType": "Passive",
+            "description": "Reduces the multipliers of the slots at both ends andincreases the multiplier of the center slot"
+        },
+        {
+            "round": 2,
+            "cardName": "Capacity Expansion",
+            "cardType": "Passive",
+            "description": "Cards you already own can appear in the shop refresh. Unlocking the seventh card slot , but this card can only be placed in the first six card slots"
+        }
+    ]
+}

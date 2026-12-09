@@ -15,5 +15,5 @@ MonoBehaviour:
   cardName: Windfall
   description: "Slot Multiplier \xD71.5"
   cardSprite: {fileID: 21300000, guid: 86568222e44144a5b0d8e95589835eeb, type: 3}
-  price: 3
+  price: 5
   effectType: 5

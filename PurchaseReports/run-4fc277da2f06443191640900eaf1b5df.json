@@ -1,0 +1,29 @@
+{
+    "runId": "4fc277da2f06443191640900eaf1b5df",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "C++",
+            "cardType": "Passive",
+            "description": "Each time a pinball lands in a C slot, gain 5 pinball value for the rest of the round  "
+        },
+        {
+            "round": 1,
+            "cardName": "Random Luck",
+            "cardType": "Passive",
+            "description": "At the start of each round, randomly select a slot. Pinballs entering that slot score twice as much."
+        },
+        {
+            "round": 2,
+            "cardName": "Devil",
+            "cardType": "Passive",
+            "description": "At the end of each round, gain +4 gold with a 50% chance."
+        },
+        {
+            "round": 2,
+            "cardName": "Risk Management",
+            "cardType": "Passive",
+            "description": "Reduces the multipliers of the slots at both ends andincreases the multiplier of the center slot"
+        }
+    ]
+}

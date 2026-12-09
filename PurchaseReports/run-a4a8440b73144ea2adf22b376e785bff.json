@@ -1,0 +1,17 @@
+{
+    "runId": "a4a8440b73144ea2adf22b376e785bff",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Devil",
+            "cardType": "Passive",
+            "description": "At the end of each round, gain +4 gold with a 50% chance."
+        },
+        {
+            "round": 2,
+            "cardName": "The Adventurer",
+            "cardType": "Passive",
+            "description": "First pinball entering the slot each turn gains ×10 score multiplier."
+        }
+    ]
+}

@@ -147,12 +147,9 @@ public class GameManager : MonoBehaviour
 
     public void ChangeShopGold(int amount)
     {
-        int previousGold = gold;
-        // Preserve the gold bonus on sales and charge the advertised price on purchases.
-        if (amount > 0) AddGold(amount);
-        else gold += amount;
+        gold += amount;
         // [Jinyang.Li] Gold HUD delta and UI coin burst.
-        GameFeedback.Instance?.ShowGoldChange(gold - previousGold);
+        GameFeedback.Instance?.ShowGoldChange(amount);
     }
 
     public void ChangeBallValue(float amount, Vector3? effectPosition = null, bool forCurrentRound = false)

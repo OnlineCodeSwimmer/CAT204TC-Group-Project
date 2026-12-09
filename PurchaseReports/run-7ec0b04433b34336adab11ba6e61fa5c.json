@@ -1,0 +1,23 @@
+{
+    "runId": "7ec0b04433b34336adab11ba6e61fa5c",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Little by Little",
+            "cardType": "Passive",
+            "description": "Each time a pinball hits a peg, it gains 1/20 of the marble's value"
+        },
+        {
+            "round": 2,
+            "cardName": "Recycle",
+            "cardType": "Passive",
+            "description": "At the end of the round, gain +2 pinballs and +8 pinball value per remaining throw."
+        },
+        {
+            "round": 2,
+            "cardName": "Setting Sail",
+            "cardType": "Passive",
+            "description": "Add 1 pinball"
+        }
+    ]
+}

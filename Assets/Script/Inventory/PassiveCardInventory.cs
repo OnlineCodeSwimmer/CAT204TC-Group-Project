@@ -100,9 +100,10 @@ public class PassiveCardInventory : MonoBehaviour
     {
         if (!InGameUIManager.instance.shop.activeInHierarchy && !InGameUIManager.instance.skillCardTest.activeInHierarchy) return;
 
+        int sellPrice = card.GetSellPrice();
         GameFeedback.Instance?.PlaySale(card);
         RemoveOwnedCard(card);
-        GameManager.instance.ChangeShopGold(2);
+        GameManager.instance.ChangeShopGold(sellPrice);
     }
 
     //Destroy the last card in the inventory

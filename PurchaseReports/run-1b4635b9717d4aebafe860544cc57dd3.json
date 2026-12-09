@@ -1,0 +1,23 @@
+{
+    "runId": "1b4635b9717d4aebafe860544cc57dd3",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Magician",
+            "cardType": "Passive",
+            "description": "When a pinball enters a slot, its value increases by 50"
+        },
+        {
+            "round": 2,
+            "cardName": "C++",
+            "cardType": "Passive",
+            "description": "Each time a pinball lands in a C slot, gain 5 pinball value for the rest of the round  "
+        },
+        {
+            "round": 2,
+            "cardName": "Devil",
+            "cardType": "Passive",
+            "description": "At the end of each round, gain +4 gold with a 50% chance."
+        }
+    ]
+}

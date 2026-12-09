@@ -1,0 +1,29 @@
+{
+    "runId": "6dd50b13cb3445ebaa2c121b10a8149a",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "C++",
+            "cardType": "Passive",
+            "description": "Each time a pinball lands in a C slot, gain 5 pinball value for the rest of the round  "
+        },
+        {
+            "round": 1,
+            "cardName": "Rank First",
+            "cardType": "Passive",
+            "description": "Each time a pinball enters the first slot on the left or the first slot on the right, gain +1 pinball"
+        },
+        {
+            "round": 2,
+            "cardName": "Windfall",
+            "cardType": "Passive",
+            "description": "Slot Multiplier ×1.5"
+        },
+        {
+            "round": 2,
+            "cardName": "Setting Sail",
+            "cardType": "Passive",
+            "description": "Add 1 pinball"
+        }
+    ]
+}

@@ -456,6 +456,7 @@ MonoBehaviour:
   pricePanel: {fileID: 2999700856335866243}
   priceText: {fileID: 8913958007767847184}
   sellPanel: {fileID: 2091676080448563025}
+  sellPriceText: {fileID: 2166893364038331319}
   isTestCard: 0
 --- !u!114 &8609662343057301056
 MonoBehaviour:

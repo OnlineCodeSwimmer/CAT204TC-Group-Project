@@ -17,4 +17,4 @@ MonoBehaviour:
     1.5x multiplier
   cardSprite: {fileID: 21300000, guid: a3b0f02ec4524e1d999a39549cbc2c0f, type: 3}
   effectType: 9
-  price: 3
+  price: 2

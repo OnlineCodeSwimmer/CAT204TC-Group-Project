@@ -1,0 +1,11 @@
+{
+    "runId": "ab7654ab8b1746f383c5016ed574df45",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Split in Two",
+            "cardType": "Passive",
+            "description": "Each time a pinball hits a peg, it has a 5% chance to split into two pinballs"
+        }
+    ]
+}

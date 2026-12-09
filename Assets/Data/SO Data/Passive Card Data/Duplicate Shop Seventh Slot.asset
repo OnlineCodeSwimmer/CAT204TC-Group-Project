@@ -16,5 +16,5 @@ MonoBehaviour:
   description: Cards you already own can appear in the shop refresh. Unlocking the
     seventh card slot , but this card can only be placed in the first six card slots
   cardSprite: {fileID: 21300000, guid: 4fa6f58b8cb9407e82161c605fc811bf, type: 3}
-  price: 3
+  price: 5
   effectType: 20

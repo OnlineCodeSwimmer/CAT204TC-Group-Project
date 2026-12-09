@@ -759,6 +759,7 @@ MonoBehaviour:
   descriptionText: {fileID: 6601233778467978218}
   cardImage: {fileID: 8884127271352995161}
   sellPanel: {fileID: 2091676080448563025}
+  sellPriceText: {fileID: 2166893364038331319}
   usePanel: {fileID: 257822747850661569}
   cantUsePanel: {fileID: 5969210006795472667}
   isTestCard: 0

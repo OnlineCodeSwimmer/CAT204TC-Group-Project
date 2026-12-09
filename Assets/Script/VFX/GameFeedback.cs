@@ -916,7 +916,7 @@ public partial class GameFeedback : MonoBehaviour
         }
 
         Button retry = AddButton(panel, "PLAY AGAIN", -154f, Ink, Parchment);
-        retry.onClick.AddListener(() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex));
+        retry.onClick.AddListener(PlayAgain);
         Button quit = AddButton(panel, "QUIT GAME", 154f, Crimson, Parchment);
         quit.onClick.AddListener(QuitGame);
         AddDiamond(panel, Center, new Vector2(0f, -331f), 16f, Gold);
@@ -935,6 +935,13 @@ public partial class GameFeedback : MonoBehaviour
         reveal.alpha = 0f;
         panel.localScale = Vector3.one * 0.965f;
         StartCoroutine(AnimateResults(reveal, panel, retry));
+    }
+
+    private void PlayAgain()
+    {
+        Time.timeScale = 1f;
+        Destroy(GameManager.instance.gameObject);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private static IEnumerator AnimateResults(CanvasGroup reveal, RectTransform panel, Button firstButton)
