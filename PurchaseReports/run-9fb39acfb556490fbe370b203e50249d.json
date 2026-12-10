@@ -1,0 +1,17 @@
+{
+    "runId": "9fb39acfb556490fbe370b203e50249d",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Random Luck",
+            "cardType": "Passive",
+            "description": "At the start of each round, randomly select a slot. Pinballs entering that slot score twice as much."
+        },
+        {
+            "round": 1,
+            "cardName": "The Hierophant (Active)",
+            "cardType": "Active",
+            "description": "The left/right pinball probability is ±15% for this throw chance"
+        }
+    ]
+}
