@@ -1,0 +1,29 @@
+{
+    "runId": "7212c37662f64ec18decb42f94e60bee",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Focus",
+            "cardType": "Passive",
+            "description": "Pinballs are more likely to land in the outer slots"
+        },
+        {
+            "round": 2,
+            "cardName": "Magician",
+            "cardType": "Passive",
+            "description": "When a pinball enters a slot, its value increases by 50"
+        },
+        {
+            "round": 3,
+            "cardName": "C++",
+            "cardType": "Passive",
+            "description": "Each time a pinball lands in a C slot, gain 5 pinball value for the rest of the round  "
+        },
+        {
+            "round": 3,
+            "cardName": "Gold Rush",
+            "cardType": "Passive",
+            "description": "Gold gains are doubled, but each round's target score increases by 20%."
+        }
+    ]
+}

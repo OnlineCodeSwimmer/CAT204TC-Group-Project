@@ -1,0 +1,47 @@
+{
+    "runId": "030c8db2d51b41d4a60db3f6cbdd7bbf",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "The Adventurer",
+            "cardType": "Passive",
+            "description": "First pinball entering the slot each turn gains ×10 score multiplier."
+        },
+        {
+            "round": 2,
+            "cardName": "Magician",
+            "cardType": "Passive",
+            "description": "When a pinball enters a slot, its value increases by 50"
+        },
+        {
+            "round": 3,
+            "cardName": "Focus",
+            "cardType": "Passive",
+            "description": "Pinballs are more likely to land in the outer slots"
+        },
+        {
+            "round": 3,
+            "cardName": "The Hierophant (Active)",
+            "cardType": "Active",
+            "description": "The left/right pinball probability is ±15% for this throw chance"
+        },
+        {
+            "round": 4,
+            "cardName": "Windfall",
+            "cardType": "Passive",
+            "description": "Slot Multiplier ×1.5"
+        },
+        {
+            "round": 4,
+            "cardName": "Setting Sail",
+            "cardType": "Passive",
+            "description": "Add 1 pinball"
+        },
+        {
+            "round": 5,
+            "cardName": "Gold Rush",
+            "cardType": "Passive",
+            "description": "Gold gains are doubled, but each round's target score increases by 20%."
+        }
+    ]
+}

@@ -15,5 +15,5 @@ MonoBehaviour:
   cardName: Focus
   description: Pinballs are more likely to land in the outer slots
   cardSprite: {fileID: 21300000, guid: 711ac00aa1074eb7924f8f5dfe40bbae, type: 3}
-  price: 3
+  price: 5
   effectType: 18

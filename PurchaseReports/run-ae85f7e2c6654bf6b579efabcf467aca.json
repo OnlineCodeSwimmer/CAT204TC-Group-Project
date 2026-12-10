@@ -1,0 +1,47 @@
+{
+    "runId": "ae85f7e2c6654bf6b579efabcf467aca",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Magician",
+            "cardType": "Passive",
+            "description": "When a pinball enters a slot, its value increases by 50"
+        },
+        {
+            "round": 2,
+            "cardName": "C++",
+            "cardType": "Passive",
+            "description": "Each time a pinball lands in a C slot, gain 5 pinball value for the rest of the round  "
+        },
+        {
+            "round": 3,
+            "cardName": "Windfall",
+            "cardType": "Passive",
+            "description": "Slot Multiplier ×1.5"
+        },
+        {
+            "round": 4,
+            "cardName": "Split in Two",
+            "cardType": "Passive",
+            "description": "Each time a pinball hits a peg, it has a 5% chance to split into two pinballs"
+        },
+        {
+            "round": 4,
+            "cardName": "Setting Sail",
+            "cardType": "Passive",
+            "description": "Add 1 pinball"
+        },
+        {
+            "round": 5,
+            "cardName": "Gold Rush",
+            "cardType": "Passive",
+            "description": "Gold gains are doubled, but each round's target score increases by 20%."
+        },
+        {
+            "round": 5,
+            "cardName": "Strength (Active)",
+            "cardType": "Active",
+            "description": "Gain 1 extra throw chance this round"
+        }
+    ]
+}

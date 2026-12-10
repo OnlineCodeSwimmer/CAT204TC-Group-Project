@@ -1,0 +1,53 @@
+{
+    "runId": "3c257652d00c4424b2b865b820072aea",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Risk Management",
+            "cardType": "Passive",
+            "description": "Reduces the multipliers of the slots at both ends andincreases the multiplier of the center slot"
+        },
+        {
+            "round": 1,
+            "cardName": "Devil",
+            "cardType": "Passive",
+            "description": "At the end of each round, gain +4 gold with a 50% chance."
+        },
+        {
+            "round": 2,
+            "cardName": "Focus",
+            "cardType": "Passive",
+            "description": "Pinballs are more likely to land in the outer slots"
+        },
+        {
+            "round": 2,
+            "cardName": "Split in Two",
+            "cardType": "Passive",
+            "description": "Each time a pinball hits a peg, it has a 5% chance to split into two pinballs"
+        },
+        {
+            "round": 3,
+            "cardName": "Endless Life",
+            "cardType": "Passive",
+            "description": "Each hit on a peg has a 3% chance to spawn an additional Pinball"
+        },
+        {
+            "round": 3,
+            "cardName": "Setting Sail",
+            "cardType": "Passive",
+            "description": "Add 1 pinball"
+        },
+        {
+            "round": 4,
+            "cardName": "Windfall",
+            "cardType": "Passive",
+            "description": "Slot Multiplier ×1.5"
+        },
+        {
+            "round": 5,
+            "cardName": "The Hierophant (Active)",
+            "cardType": "Active",
+            "description": "The left/right pinball probability is ±15% for this throw chance"
+        }
+    ]
+}

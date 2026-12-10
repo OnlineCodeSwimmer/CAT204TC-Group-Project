@@ -1,0 +1,11 @@
+{
+    "runId": "d1ddd9bb041342ee95a26df30f611a44",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Magnifying Glass",
+            "cardType": "Passive",
+            "description": "All score gains are multiplied by 1.5"
+        }
+    ]
+}

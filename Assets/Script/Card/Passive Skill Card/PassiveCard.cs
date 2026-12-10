@@ -22,6 +22,7 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public GameObject descriptionPanel;
     public TMP_Text nameText;
     public TMP_Text descriptionText;
+    public TMP_Text sellPriceText;
     //Image
     public Transform cardImage;
     //Price
@@ -68,7 +69,7 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         //Display Price
         pricePanel.SetActive(!isTestCard && GetComponentInParent<PassiveCardInventory>() == null && GetComponent<Button>().interactable);
         //Sell Related
-        sellPanel.SetActive((UIManager.instance.shop.activeInHierarchy || UIManager.instance.skillCardTest.activeInHierarchy) && GetComponentInParent<PassiveCardInventory>() != null);
+        sellPanel.SetActive((InGameUIManager.instance.shop.activeInHierarchy || InGameUIManager.instance.skillCardTest.activeInHierarchy) && GetComponentInParent<PassiveCardInventory>() != null);
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -116,8 +117,14 @@ public class PassiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         descriptionText.text = data.description;
         cardImage.GetComponent<Image>().sprite = data.cardSprite;
         priceText.text = data.price.ToString();
+        sellPriceText.text = string.Format("+{0} Gold", GetSellPrice());
         pricePanel.SetActive(false);
         sellPanel.SetActive(false);
+    }
+
+    public int GetSellPrice()
+    {
+        return data.price / 2;
     }
 
 

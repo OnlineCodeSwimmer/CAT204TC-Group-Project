@@ -58,9 +58,8 @@ public class GameSettingsMenu : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+        if (transform.parent == null) DontDestroyOnLoad(gameObject);
         isHome = SceneManager.GetActiveScene().name == HomeSceneName;
-        Debug.Log($"[Jinyang.Li][PauseMenu] Settings menu created. scene={gameObject.scene.name}, home={isHome}");
         AudioListener.volume = PlayerPrefs.GetFloat(VolumeKey, DefaultVolume);
         EnsureSettingsCanvas();
         BuildUiIfMissing();
@@ -88,7 +87,6 @@ public class GameSettingsMenu : MonoBehaviour
         pauseAction.AddBinding("<Keyboard>/escape");
         pauseAction.performed += OnPausePressed;
         pauseAction.Enable();
-        Debug.Log("[Jinyang.Li][PauseMenu] Escape action enabled.");
     }
 
     private void OnDisable()
@@ -136,8 +134,6 @@ public class GameSettingsMenu : MonoBehaviour
         if (lastEscapeHandledFrame == Time.frameCount) return;
         lastEscapeHandledFrame = Time.frameCount;
 
-        Debug.Log($"[Jinyang.Li][PauseMenu] Escape detected via {source}. " +
-                  $"open={open}, timeScale={Time.timeScale:0.##}");
 
         if (open) Close();
         else Open(SceneManager.GetActiveScene().name == HomeSceneName, null);
@@ -179,8 +175,6 @@ public class GameSettingsMenu : MonoBehaviour
         MenuUI.EnsureEventSystem();
         settingsCanvas.gameObject.SetActive(true);
         settingsCanvas.transform.SetAsLastSibling();
-        Debug.Log($"[Jinyang.Li][PauseMenu] Menu opened. canvasActive=" +
-                  $"{settingsCanvas.gameObject.activeInHierarchy}, timeScale={Time.timeScale:0.##}");
     }
 
     public void Close()

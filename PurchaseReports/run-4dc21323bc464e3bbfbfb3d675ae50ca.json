@@ -1,0 +1,17 @@
+{
+    "runId": "4dc21323bc464e3bbfbfb3d675ae50ca",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Magnifying Glass",
+            "cardType": "Passive",
+            "description": "All score gains are multiplied by 1.5"
+        },
+        {
+            "round": 2,
+            "cardName": "Endless Life",
+            "cardType": "Passive",
+            "description": "Each hit on a peg has a 3% chance to spawn an additional Pinball"
+        }
+    ]
+}

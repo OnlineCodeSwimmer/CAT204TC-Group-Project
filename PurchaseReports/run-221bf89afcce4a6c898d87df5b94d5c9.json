@@ -1,0 +1,41 @@
+{
+    "runId": "221bf89afcce4a6c898d87df5b94d5c9",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Split in Two",
+            "cardType": "Passive",
+            "description": "Each time a pinball hits a peg, it has a 5% chance to split into two pinballs"
+        },
+        {
+            "round": 2,
+            "cardName": "Focus",
+            "cardType": "Passive",
+            "description": "Pinballs are more likely to land in the outer slots"
+        },
+        {
+            "round": 3,
+            "cardName": "Magician",
+            "cardType": "Passive",
+            "description": "When a pinball enters a slot, its value increases by 50"
+        },
+        {
+            "round": 4,
+            "cardName": "Magnifying Glass",
+            "cardType": "Passive",
+            "description": "All score gains are multiplied by 1.5"
+        },
+        {
+            "round": 5,
+            "cardName": "Rank First",
+            "cardType": "Passive",
+            "description": "Each time a pinball enters the first slot on the left or the first slot on the right, gain +1 pinball"
+        },
+        {
+            "round": 5,
+            "cardName": "Gold Rush",
+            "cardType": "Passive",
+            "description": "Gold gains are doubled, but each round's target score increases by 20%."
+        }
+    ]
+}

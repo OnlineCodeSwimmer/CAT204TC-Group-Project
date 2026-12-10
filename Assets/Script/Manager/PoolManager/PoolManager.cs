@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 using System.Transactions;
 
 public class PoolManager : MonoBehaviour
@@ -12,8 +13,23 @@ public class PoolManager : MonoBehaviour
 
     public void Awake()
     {
-        instance = this;
+        InitInstance();
     }
+
+
+    private void InitInstance()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+        SceneManager.sceneUnloaded += ClearPools;
+    }
+
 
 
     public GameObject Get(GameObject prefab)
@@ -42,6 +58,24 @@ public class PoolManager : MonoBehaviour
     {
         item.SetActive(false);
         item.transform.SetParent(transform);
+    }
+
+    private void ClearPools(Scene scene)
+    {
+        foreach (List<GameObject> pool in pools.Values)
+        {
+            foreach (GameObject item in pool)
+            {
+                if (item != null) Destroy(item);
+            }
+        }
+
+        pools.Clear();
+    }
+
+    private void OnDestroy()
+    {
+        SceneManager.sceneUnloaded -= ClearPools;
     }
 
 }

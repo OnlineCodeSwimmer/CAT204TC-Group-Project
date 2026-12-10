@@ -1,0 +1,233 @@
+CAT204TC 个人 Git 贡献摘要
+作者 OnlineCodeSwimmer
+核对范围 main（f052bee）可追溯的 Git 历史
+共 45 条，22 条非合并提交，23 条合并提交。以下日期来自 Git 的作者日期。
+提交归属按 Git 作者统计。合并及资源迁移记录单列，便于区分功能实现和团队集成工作。
+
+一、可放在开发日志索引之后的贡献摘要
+
+1. 弹球玩法与对象池
+   搭建弹球原型，串联发球、落槽计分、回合目标和金币。实现按预制体分组的对象池，实现弹球及卡牌的取用、复用和回收。
+   证据 32d57bf、dda0e32、5b2ffa7
+
+2. 被动牌及事件触发
+   接入撞钉、落槽、计分和回合事件，让被动牌在对应时机改变游戏结果。实现撞钉分裂球、额外球、特定槽位计分、未用投掷机会转成下回合加成等效果。
+   证据 dda0e32、5b2ffa7、43716c2、69e0c98、7a0f3eb
+
+3. 卡牌库存与商店
+   实现商店抽牌与刷新，完善购买、出售、卡位和重复牌筛选；将主动牌与被动牌分开管理，并接入主动牌定价、购买、入库和使用。
+   证据 5b2ffa7、7a0f3eb、55eec94、043bc70、62b2427
+
+4. 回合规则与界面
+   加入每回合多次投掷及 HUD 提示。后续加入回合效果的配置、抽取、应用和显示，实现达标后提前结算。
+   证据 a4e15f2、82f7306
+
+5. 测试数据与工程支持
+   通过 RunPurchaseLog 记录卡牌入库事件并输出 JSON，便于回看每回合玩家选了哪些牌。新增音频管理基础接口并接入游戏场景，加入 Windows 构建配置。
+   证据 cef97c7、82f7306
+
+二、22 条非合并提交逐条说明
+
+2026-12-01  82f7306  2026/12/1
+改动  加入回合效果池、配置与界面，接入槽位禁计分、锁主动牌、限投掷等规则；实现达标后提前结算，导出卡牌入库 JSON，调整多张卡牌数值。另加入 Windows Build Profile，并移动既有 VFX 脚本。
+证据  RoundEffectData.cs；GameManager.cs；RoundEffectView.cs；SkipButton.cs；RunPurchaseLog.cs
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/82f7306ed0011b23e0ac4857dbb27e4446989691
+
+2026-11-25  cef97c7  2026/11/25
+改动  新增 AudioManager 的音效播放及循环音启停方法和预制体，并接入场景；将 GameManager 与 PoolManager 移到 Manager 子目录（纯迁移）。
+证据  AudioManager.cs；Audio Manager.prefab；SampleScene.unity
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/cef97c7de1f573dd56c1a9ef8ff730ad76273e85
+
+2026-11-23  62b2427  2027/11/23
+改动  把主动牌接入商店，加入标价、验证金币、入库后扣款和主动/被动商品刷新；新增本回合球分 +30 与达标分数降低 20% 两项效果。
+证据  ActiveCard.cs；ActiveCardData.cs；ShopSkillCardPool.cs；UI Manager.cs
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/62b242765430995a3f76601167e38b741a33ed64
+
+2026-11-18  043bc70  2026/11/18
+改动  拆分主动牌和被动牌的代码及数据，加入主动牌预制体、主动牌库存和若干可使用后回收的效果；提交相关牌面与卡牌资源。
+证据  ActiveCard.cs；ActiveCardInventory.cs；PassiveCardInventory.cs；ActiveCardData.cs；Active Card Prefab.prefab
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/043bc704035bf3f0286a5724905723ce30182daf
+
+2026-11-16  0fc901b  2026/11/16
+改动  调整场景内 UI 的射线检测、部分对象默认启用状态和预制体 UI 锚点/位置。
+证据  SampleScene.unity
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/0fc901bf04cb29761741b9e70c4739d6abdd165c
+
+2026-11-16  55eec94  2026/11/16
+改动  重整被动卡买入、卖出、卡位与第七格处理，并调整卡牌预制体、商店界面和测试入口；提交商店标志。
+证据  Card Inventory.cs；PassiveCard.cs；ShopSkillCardPool.cs；UI Manager.cs
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/55eec948e31cbb372939bb84894e4f673e13eb32
+
+2026-11-13  7a0f3eb  2026/11/13
+改动  将多项被动牌效果及各卡的计数状态放入卡牌脚本；加入库存效果数量查询、第七格牌和商店重复牌筛选规则。
+证据  Card.cs；Card Inventory.cs；ShopSkillCardPool.cs；GameManager.cs
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/7a0f3ebde48e5a26987d2d63e3ec6cf1840644ad
+
+2026-11-03  40fc271  321
+改动  增加一条调试输出。
+证据  CardTesting.cs
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/40fc27153446a8669b1cb76faf4577cc2ad4353c
+
+2026-11-03  69e0c98  1
+改动  新增剩余投掷次数奖励，回合结束记录未用机会，下回合给球数与基础球分加成；卖掉卡牌时移除效果。
+证据  Unused Throw Bonus.asset；GameManager.cs；Card.cs
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/69e0c984f99db04edc0d33642525acaf67bbd822
+
+2026-11-03  9e27d89  1
+改动  更新“每 16 球获得 1 金币”的牌面描述，将触发条件明确为入计分槽。该次只改数据文案。
+证据  Spawn 16 Add One Gold.asset
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/9e27d890bd54b78e97f56b3681949c4aea57a209
+
+2026-11-03  a4e15f2  2026/6/10
+改动  加入每回合多次投掷机制。未达标且仍有机会时恢复球数并继续本回合，HUD 显示剩余投掷次数。
+证据  GameManager.cs；HUD General Package.cs；SampleScene.unity
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/a4e15f28c79881bfd22e0cf184af4ff55c7abb63
+
+2026-11-02  43716c2  2026/11/2
+改动  增加撞钉分裂球和随机偏左反弹概率两种卡牌效果，整理卡牌数据到 Skill Card Data 目录，并改名弹球预制体。
+证据  Pinball.cs；Card.cs；GameManager.cs；SpawnPinballPoint.cs
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/43716c20c58a59081c990e0aa73b2d3f7050d3b5
+
+2026-11-02  9c6ff7c  2026/6/10
+改动  增加一条调试输出。
+证据  CardTesting.cs
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/9c6ff7c8d65d2e850ba6734cdd85722ab7b06a61
+
+2026-11-02  592bcea  Test
+改动  增加一条临时调试输出。
+证据  CardTesting.cs
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/592bceaa82787c36f1da709379e4890eb656439d
+
+2026-11-02  1fbebdb  2026/11/2
+改动  加入空的测试方法作为调试入口预留。
+证据  CardTesting.cs
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/1fbebdb9631365a0d2147671d0a5b8ab77fe7264
+
+2026-11-02  5b2ffa7  2026/11/2
+改动  新增商店刷卡和抽牌代码，引入按落槽、撞钉、发球、回合结束触发的事件，并增加分裂球、回合金币等卡牌效果及资源。
+证据  ShopSkillCardPool.cs；GameManager.cs；Pinball.cs；ScoreSlot.cs；Card.cs
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/5b2ffa717c35b9dea0a69f9b2ac1ce203618590d
+
+2026-10-30  ffa18e1  2026/10/30
+改动  移除 Unity MCP 包依赖及锁定记录。
+证据  Packages/manifest.json；Packages/packages-lock.json
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/ffa18e1a2e8eb4eec0fd75c6dd2c0ebae90bc044
+
+2026-10-30  dda0e32  2026/10/30
+改动  扩展首批技能卡，接入撞钉、入槽、计分与回合事件；加入卡牌出售和卡牌测试脚本，调整弹球生成、输入动作、场景和牌面。
+证据  GameManager.cs；Card.cs；Card Inventory.cs；Pinball.cs；SpawnPinballPoint.cs；CardTesting.cs
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/dda0e32629f58723f26201eb50037aa758df540e
+
+2026-10-26  32d57bf  2026/10/26
+改动  搭建弹球玩法原型，包括发球、落槽计分、回合目标、金币和基础商店与卡位；新增按预制体分池的 PoolManager 和场景实例。
+证据  PoolManager.cs；PoolManager.prefab；GameManager.cs；SpawnBallPoint.cs；ScoreSlot.cs；SampleScene.unity
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/32d57bf4d15f9292447efeb95074236d9a841f33
+
+2026-09-09  f7b6560  2026/9/9
+改动  加入早期输入管理脚本及生成的输入动作包装类，处理玩家输入的启用与禁用，同时更新场景。
+证据  Input System Manager.cs；PlayerInputSystem.cs；SampleScene.unity
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/f7b65600705791c08b006824f90a5927623f7515
+
+2026-09-09  7203818  2026/9/9
+改动  导入 Unity 2D 项目基础配置、URP 渲染设置、初始场景与输入动作文件。
+证据  SampleScene.unity；PlayerInputSystem.inputactions；Renderer2D.asset；ProjectSettings
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/720381875881edff2a767722cdb31946348d7268
+
+2026-09-09  294b3ec  Initial commit
+改动  初始化仓库，添加 Unity 项目的 Git 忽略规则。
+证据  .gitignore
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/294b3ec20fd4a965a0daad2421ec2898182a28fb
+
+三、23 条合并提交逐条说明
+
+2026-11-25  03cdcaa  Merge origin/Jinyang.Li effect fixes into main
+把特效修复合入主线；合并结果调整了被动牌、商店和反馈脚本。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/03cdcaa96e2c52407b515d86120873f0d14c7e79
+
+2026-11-24  c82a8f2  Merge latest origin/Jinyang.Li into main
+整合 UI／特效调整与调试提交；合并结果涉及场景、被动牌、商店和 UI。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/c82a8f221ab9af71bfdcdcc47264bdaa26415611
+
+2026-11-23  2865007  Merge origin/Jinyang.Li into main
+整合 UI、特效架构与结算界面分支；合并结果涉及游戏场景和玩法脚本。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/2865007edea19210b3a9f06d66bc1e9c49b11ad3
+
+2026-11-16  b9d59cd  Merge pull request #21 from OnlineCodeSwimmer/main
+PR #21。相对第一父提交，项目文件内容相同。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/b9d59cd6e03c90e8d336228939b2e0454446cb89
+
+2026-11-16  c26549e  Merge pull request #20 from OnlineCodeSwimmer/Tian
+PR #20。相对第一父提交，项目文件内容相同。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/c26549e959f76eadf65469b5ff233be02d06d2b8
+
+2026-11-16  619240a  Merge pull request #19 from OnlineCodeSwimmer/main
+PR #19。相对第一父提交，项目文件内容相同。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/619240a37391d82433fd2aa0d544155375939f98
+
+2026-11-16  4d50839  Merge pull request #18 from OnlineCodeSwimmer/Tian
+PR #18。相对第一父提交，项目文件内容相同。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/4d5083958b8b4c66d94fa367eab6e174a42fed76
+
+2026-11-16  c1f09f3  Merge pull request #17 from OnlineCodeSwimmer/main
+PR #17。相对第一父提交，项目文件内容相同。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/c1f09f37e8af3602ab5222a5b2a47fb8cf85abc4
+
+2026-11-16  e25086b  Merge pull request #16 from OnlineCodeSwimmer/Jinyang.Li
+PR #16。相对第一父提交，项目文件内容相同。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/e25086b6057279f2ccea756ef805d41051eb09eb
+
+2026-11-16  301f5ce  Merge pull request #15 from OnlineCodeSwimmer/main
+PR #15。相对第一父提交，项目文件内容相同。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/301f5ce1b0bf86ea62759811255c549e4b01dd1c
+
+2026-11-13  397f7cf  Merge pull request #14 from OnlineCodeSwimmer/main
+PR #14。相对第一父提交，项目文件内容相同。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/397f7cfe1389ecff482d51c5d2f82c1ee70bef1a
+
+2026-11-13  89c3e15  Merge pull request #13 from OnlineCodeSwimmer/Tian
+PR #13。相对第一父提交，项目文件内容相同。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/89c3e15298da665a97ce0fb256149c6eb233c8b1
+
+2026-11-13  7cf1ec2  Merge pull request #12 from OnlineCodeSwimmer/main
+PR #12，合入此前多条卡牌、投掷与商店相关提交。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/7cf1ec2964897fdeb11a206f42ad49e108141ec6
+
+2026-11-13  3fd4a2e  Merge pull request #11 from OnlineCodeSwimmer/Jinyang.Li
+PR #11，合入目录及其跟踪文件相关变更。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/3fd4a2eb5ecc079977a86ef18792da9f61b9f85f
+
+2026-11-13  89cd920  Merge pull request #10 from OnlineCodeSwimmer/main
+PR #10，合入被动牌与商店调整（7a0f3eb）。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/89cd9208c2ce4f9fd6eadd57f8c1569142ef9a8f
+
+2026-11-03  8ef84ff  Merge branch 'main' of https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project
+合并远端 main 的测试相关历史。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/8ef84ff59bc844d66e9e5bc6ac4ea2a518d6fdf4
+
+2026-11-03  2b694f4  Merge pull request #8 from OnlineCodeSwimmer/Jinyang.Li
+PR #8，合入测试相关改动。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/2b694f4eef7bab7f48d771803b5ee8cd0770d149
+
+2026-11-02  cb50027  Merge pull request #7 from OnlineCodeSwimmer/main
+PR #7。相对第一父提交，项目文件内容相同。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/cb500271b27cb5d19ab03a9e025fae7cda08d0d2
+
+2026-11-02  1a2b2a8  Merge pull request #6 from OnlineCodeSwimmer/Tian
+PR #6，合入 CardTesting.cs 调试输出调整。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/1a2b2a83129507018cb597832a8e978741f49e4c
+
+2026-11-02  735bdd6  Resolve CardTesting log conflict with main
+解决 CardTesting.cs 的调试日志冲突。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/735bdd62af727ac3fa3c0f66d70c5e7b954db7d2
+
+2026-11-02  f952991  Merge pull request #4 from OnlineCodeSwimmer/Tian
+PR #4，合入 CardTesting.cs 中的修改。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/f952991191b1e9ad3ec5975440b43cf4222d8646
+
+2026-11-02  8c7b1d3  Merge pull request #2 from OnlineCodeSwimmer/Tian
+PR #2。相对第一父提交，项目文件内容相同。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/8c7b1d3afe8bec768c76e3fcf9fad28223797193
+
+2026-11-02  e8ae947  Merge pull request #1 from OnlineCodeSwimmer/main
+PR #1，合入 CardTesting.cs 的测试方法预留。
+https://github.com/OnlineCodeSwimmer/CAT204TC-Group-Project/commit/e8ae9471d01148b1554e17b234fbd59ff3968cac

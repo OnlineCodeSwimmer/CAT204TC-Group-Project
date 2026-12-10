@@ -1,0 +1,11 @@
+{
+    "runId": "0179845d6e3943d79ca8c0485ea84144",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Devil",
+            "cardType": "Passive",
+            "description": "At the end of each round, gain +4 gold with a 50% chance."
+        }
+    ]
+}

@@ -17,4 +17,4 @@ MonoBehaviour:
     again
   cardSprite: {fileID: 21300000, guid: 6ccf44f7834c49669a8ef6b6387912a5, type: 3}
   effectType: 6
-  price: 3
+  price: 2

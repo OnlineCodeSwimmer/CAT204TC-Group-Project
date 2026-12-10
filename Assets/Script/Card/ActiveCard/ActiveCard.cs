@@ -12,6 +12,7 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     public TMP_Text nameText;
     public TMP_Text descriptionText;
     public Transform cardImage;
+    public TMP_Text sellPriceText;
 
     //Sell and Use Panel
     public GameObject sellPanel;
@@ -41,9 +42,11 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         if (data != null) SetData(data);
     }
 
+    //Data Related
     public void SetData(ActiveCardData cardData)
     {
         data = cardData;
+        sellPriceText.text = string.Format("+{0} Gold", GetSellPrice());
         priceText.text = data.price.ToString();
         nameText.text = data.cardName;
         descriptionText.text = data.description;
@@ -51,6 +54,10 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         ResetHover();
     }
 
+    public int GetSellPrice()
+    {
+        return data.price / 2;
+    }
 
 
     private void OnDisable()
@@ -139,7 +146,10 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
         if (isTestCard)
         {
-            inventory.TryAddCard(data);
+            // [Jinyang.Li] Test-pool cards take the same purchase flight as the shop:
+            // the card rotates out of the pool and into the slot it actually lands in.
+            if (!inventory.TryAddCard(data, out ActiveCard testInventoryCard)) return;
+            GameFeedback.Instance?.PlayPurchase(this, testInventoryCard);
             return;
         }
 
@@ -166,7 +176,7 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
         if (IsTradingOpen())
         {
-            game.AddGold(2);
+            game.ChangeShopGold(GetSellPrice());
             RecycleCard();
             return;
         }
@@ -191,7 +201,7 @@ public class ActiveCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     //Trading Related
     private bool IsTradingOpen()
     {
-        UIManager ui = UIManager.instance;
+        InGameUIManager ui = InGameUIManager.instance;
         return (ui.shop.activeInHierarchy || ui.skillCardTest.activeInHierarchy);
     }
 

@@ -16,4 +16,4 @@ MonoBehaviour:
   description: Gain 1 extra throw chance this round
   cardSprite: {fileID: 21300000, guid: 755933f162624446b380bb8bf918f765, type: 3}
   effectType: 5
-  price: 3
+  price: 4

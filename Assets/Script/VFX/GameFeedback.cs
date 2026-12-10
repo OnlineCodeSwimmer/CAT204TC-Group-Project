@@ -87,7 +87,9 @@ public partial class GameFeedback : MonoBehaviour
 
     private void Awake()
     {
-        Instance = this;
+        InitInstance();
+        if (Instance != this) return;
+
         glowParticleMaterial = Resources.Load<Material>("SkillEffects/Effect_Glow");
         CreateHardEdgeMaterials();
         layer = Stretch("Gameplay Feedback", transform);
@@ -108,6 +110,17 @@ public partial class GameFeedback : MonoBehaviour
                     break;
             }
         }
+    }
+
+    private void InitInstance()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
     }
 
     private void Start()
@@ -402,31 +415,19 @@ public partial class GameFeedback : MonoBehaviour
     }
 
     // [Jinyang.Li] Bright overlay flash when a passive card activates.
+    // [Jinyang.Li] Passive-card skill trigger. The card changes colour through its own
+    // material (_BaseColor -> _FlashColor, driven by _FlashAmount) instead of drawing a
+    // white overlay on top of the artwork.
     public void FlashCard(PassiveCard card)
     {
-        RectTransform art = (RectTransform)card.cardImage;
-        const string flashName = "Card Skill Flash";
-        if (art.Find(flashName) != null) return;
-        Image flash = AddImage(Stretch(flashName, art), Color.clear);
-        StartCoroutine(AnimateSkillFlash(card, flash));
-    }
+        if (card == null || card.cardImage == null) return;
 
-    private IEnumerator AnimateSkillFlash(PassiveCard card, Image flash)
-    {
-        yield return null;
-        CanvasGroup purchase = card.GetComponent<CanvasGroup>();
-        while (card.isActiveAndEnabled && purchase != null && purchase.alpha == 0f)
-            yield return null;
+        Image art = card.cardImage.GetComponent<Image>();
+        if (art == null) return;
 
-        const float duration = 0.34f;
-        float elapsed = 0f;
-        while (card.isActiveAndEnabled && elapsed < duration)
-        {
-            flash.color = WithAlpha(EffectWhite, Mathf.Sin(elapsed / duration * Mathf.PI) * 0.58f);
-            yield return null;
-            elapsed += Time.unscaledDeltaTime;
-        }
-        Destroy(flash.gameObject);
+        CardFlashDriver driver = card.GetComponent<CardFlashDriver>();
+        if (driver == null) driver = card.gameObject.AddComponent<CardFlashDriver>();
+        driver.Play(art, Ivory, 0.34f);
     }
 
     // [Jinyang.Li] General world-space impact burst for score, gold, split and
@@ -841,7 +842,13 @@ public partial class GameFeedback : MonoBehaviour
         Image backdrop = AddImage(screen, new Color(Ink.r, Ink.g, Ink.b, 0.97f));
         backdrop.raycastTarget = true;
 
-        RectTransform panel = CreateRect("Tarot Reading", screen, Center, new Vector2(0f, 4f),
+        // [Jinyang.Li] Oversized verdict word above the results card. Win and loss reuse the
+        // same tarot art, so the outcome has to be readable before anything else.
+        AddText(screen, cleared ? "VICTORY" : "DEFEAT", 126f,
+            cleared ? BrightGold : new Color(0.56f, 0.55f, 0.53f),
+            Center, new Vector2(0f, 466f), new Vector2(1240f, 170f));
+
+        RectTransform panel = CreateRect("Tarot Reading", screen, Center, new Vector2(0f, -44f),
             new Vector2(1120f, 790f));
         AddImage(panel, Parchment);
         AddBorder(panel, Gold, 5f);
@@ -897,15 +904,32 @@ public partial class GameFeedback : MonoBehaviour
         }
 
         Button retry = AddButton(panel, "PLAY AGAIN", -154f, Ink, Parchment);
-        retry.onClick.AddListener(() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex));
+        retry.onClick.AddListener(PlayAgain);
         Button quit = AddButton(panel, "QUIT GAME", 154f, Crimson, Parchment);
         quit.onClick.AddListener(QuitGame);
         AddDiamond(panel, Center, new Vector2(0f, -331f), 16f, Gold);
+
+        // [Jinyang.Li] A cleared run already has the golden edge flow running from the
+        // target-reached moment. Move that one under the results screen instead of stacking a
+        // second flow, then put it behind the card so the panel stays readable.
+        if (cleared)
+        {
+            if (activeEdgeFlow != null) activeEdgeFlow.SetParent(screen, false);
+            else PlayTargetEdgeFlow(screen);
+            if (activeEdgeFlow != null) activeEdgeFlow.SetSiblingIndex(1);
+        }
 
         CanvasGroup reveal = screen.gameObject.AddComponent<CanvasGroup>();
         reveal.alpha = 0f;
         panel.localScale = Vector3.one * 0.965f;
         StartCoroutine(AnimateResults(reveal, panel, retry));
+    }
+
+    private void PlayAgain()
+    {
+        Time.timeScale = 1f;
+        Destroy(GameManager.instance.gameObject);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private static IEnumerator AnimateResults(CanvasGroup reveal, RectTransform panel, Button firstButton)
@@ -1271,12 +1295,13 @@ public partial class GameFeedback : MonoBehaviour
     }
 
     // [Jinyang.Li] Golden screen-edge flow when the target score is reached.
-    private void PlayTargetEdgeFlow()
+    private void PlayTargetEdgeFlow(RectTransform parent = null)
     {
         targetCelebrated = true;
-        RectTransform edge = Stretch("Target Reached - Golden Edge Flow", layer);
+        RectTransform edge = Stretch("Target Reached - Golden Edge Flow", parent != null ? parent : layer);
         edge.SetAsFirstSibling();
         activeEdgeFlow = edge;
+        Canvas.ForceUpdateCanvases();
 
         Image[] rules =
         {

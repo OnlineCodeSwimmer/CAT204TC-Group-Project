@@ -1,0 +1,17 @@
+{
+    "runId": "4d6dc192ad674f9daf2c712a616c03c6",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Wave After Wave",
+            "cardType": "Passive",
+            "description": "For every 40 pegs hit, one additional standard marble is spawned"
+        },
+        {
+            "round": 2,
+            "cardName": "Little by Little",
+            "cardType": "Passive",
+            "description": "Each time a pinball hits a peg, it gains 1/20 of the marble's value"
+        }
+    ]
+}

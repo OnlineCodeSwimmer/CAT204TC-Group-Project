@@ -35,7 +35,6 @@ public static class CodexSmokeTest
     [MenuItem("Tools/Codex/Smoke Test")]
     public static void Run()
     {
-        Debug.Log("[CodexSmokeTest] Starting");
         Failures.Clear();
         enteredPlayMode = false;
         SessionState.SetBool(TestActiveKey, true);
@@ -73,14 +72,13 @@ public static class CodexSmokeTest
             ? "PASS\nNo runtime errors were observed during the smoke test.\n"
             : "FAIL\n" + string.Join("\n", Failures) + "\n";
         File.WriteAllText(ResultPath, report);
-        Debug.Log("[CodexSmokeTest]\n" + report);
         EditorApplication.Exit(Failures.Count == 0 ? 0 : 1);
     }
 
     private static void ValidateRuntime()
     {
         Require(GameManager.instance != null, "GameManager.instance is missing.");
-        Require(UIManager.instance != null, "UIManager.instance is missing.");
+        Require(InGameUIManager.instance != null, "InGameUIManager.instance is missing.");
         Require(PassiveCardInventory.instance != null, "PassiveCardInventory.instance is missing.");
         Require(PoolManager.instance != null, "PoolManager.instance is missing.");
         Require(GameFeedback.Instance != null, "GameFeedback.Instance is missing.");
@@ -105,10 +103,10 @@ public static class CodexSmokeTest
         manager.ChangeShopGold(2);
         Require(manager.gold == goldBefore + 2, "ChangeShopGold did not add gold.");
 
-        UIManager.instance.OpenShop();
-        Require(UIManager.instance.shop.activeSelf, "The shop did not open.");
-        UIManager.instance.CloseShop();
-        Require(!UIManager.instance.shop.activeSelf, "The shop did not close.");
+        InGameUIManager.instance.OpenShop();
+        Require(InGameUIManager.instance.shop.activeSelf, "The shop did not open.");
+        InGameUIManager.instance.CloseShop();
+        Require(!InGameUIManager.instance.shop.activeSelf, "The shop did not close.");
     }
 
     private static void Require(bool condition, string failure)

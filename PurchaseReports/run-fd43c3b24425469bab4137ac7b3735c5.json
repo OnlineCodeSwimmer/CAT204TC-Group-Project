@@ -1,0 +1,23 @@
+{
+    "runId": "fd43c3b24425469bab4137ac7b3735c5",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Setting Sail",
+            "cardType": "Passive",
+            "description": "Add 1 pinball"
+        },
+        {
+            "round": 2,
+            "cardName": "Windfall",
+            "cardType": "Passive",
+            "description": "Slot Multiplier ×1.5"
+        },
+        {
+            "round": 2,
+            "cardName": "Rank First",
+            "cardType": "Passive",
+            "description": "Each time a pinball enters the first slot on the left or the first slot on the right, gain +1 pinball"
+        }
+    ]
+}

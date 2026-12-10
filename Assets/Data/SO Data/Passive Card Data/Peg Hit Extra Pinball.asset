@@ -15,5 +15,5 @@ MonoBehaviour:
   cardName: Endless Life
   description: Each hit on a peg has a 3% chance to spawn an additional Pinball
   cardSprite: {fileID: 21300000, guid: 2ffdda6b576b4d40889e32db7c7aeb10, type: 3}
-  price: 3
+  price: 5
   effectType: 13

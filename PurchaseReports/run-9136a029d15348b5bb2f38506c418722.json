@@ -1,0 +1,17 @@
+{
+    "runId": "9136a029d15348b5bb2f38506c418722",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Devil",
+            "cardType": "Passive",
+            "description": "At the end of each round, gain +4 gold with a 50% chance."
+        },
+        {
+            "round": 1,
+            "cardName": "Bonus Surprise",
+            "cardType": "Passive",
+            "description": "Gain 1 gold for every 16 pinballs enter score slot"
+        }
+    ]
+}

@@ -16,5 +16,5 @@ MonoBehaviour:
   description: At the start of each round, randomly select a slot. Pinballs entering
     that slot score twice as much.
   cardSprite: {fileID: 21300000, guid: 53df52b9f05145bfa4bb555e2e75143d, type: 3}
-  price: 3
+  price: 2
   effectType: 8

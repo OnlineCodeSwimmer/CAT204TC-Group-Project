@@ -1,0 +1,41 @@
+{
+    "runId": "916981475fcc4939ac7754ed3002ef13",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Magnifying Glass",
+            "cardType": "Passive",
+            "description": "All score gains are multiplied by 1.5"
+        },
+        {
+            "round": 1,
+            "cardName": "C++",
+            "cardType": "Passive",
+            "description": "Each time a pinball lands in a C slot, gain 5 pinball value for the rest of the round  "
+        },
+        {
+            "round": 1,
+            "cardName": "Split in Two",
+            "cardType": "Passive",
+            "description": "Each time a pinball hits a peg, it has a 5% chance to split into two pinballs"
+        },
+        {
+            "round": 1,
+            "cardName": "The Magician (Active)",
+            "cardType": "Active",
+            "description": "The first pinball to land in a slot this round scores 20× points"
+        },
+        {
+            "round": 1,
+            "cardName": "Risk Management",
+            "cardType": "Passive",
+            "description": "Reduces the multipliers of the slots at both ends andincreases the multiplier of the center slot"
+        },
+        {
+            "round": 1,
+            "cardName": "Windfall",
+            "cardType": "Passive",
+            "description": "Slot Multiplier ×1.5"
+        }
+    ]
+}

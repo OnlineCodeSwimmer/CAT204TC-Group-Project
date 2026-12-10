@@ -1,0 +1,11 @@
+{
+    "runId": "89765718f134476ca0737224335c0268",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Magician",
+            "cardType": "Passive",
+            "description": "When a pinball enters a slot, its value increases by 50"
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+{
+    "runId": "cb5a68df1f8749649a76497f7df9c0a6",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "The Emperor (Active)",
+            "cardType": "Active",
+            "description": "If all pinballs are launched in this throw chance, there is a 50% chance to multiply the score by 1.25x"
+        },
+        {
+            "round": 1,
+            "cardName": "Focus",
+            "cardType": "Passive",
+            "description": "Pinballs are more likely to land in the outer slots"
+        },
+        {
+            "round": 2,
+            "cardName": "Magnifying Glass",
+            "cardType": "Passive",
+            "description": "All score gains are multiplied by 1.5"
+        },
+        {
+            "round": 3,
+            "cardName": "Random Luck",
+            "cardType": "Passive",
+            "description": "At the start of each round, randomly select a slot. Pinballs entering that slot score twice as much."
+        },
+        {
+            "round": 3,
+            "cardName": "Back to Battle",
+            "cardType": "Passive",
+            "description": "There is a 5% chance that the pinball is re-launched each time it enters a slot"
+        },
+        {
+            "round": 4,
+            "cardName": "Endless Life",
+            "cardType": "Passive",
+            "description": "Each hit on a peg has a 3% chance to spawn an additional Pinball"
+        }
+    ]
+}

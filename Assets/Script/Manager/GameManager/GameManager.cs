@@ -95,11 +95,8 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        instance = this;
+        InitInstance();
         InitInAwake();
-        GameSettingsMenu pauseMenu = GameSettingsMenu.Ensure();
-        pauseMenu.EnsurePauseInput();
-        Debug.Log("[Jinyang.Li][PauseMenu] GameManager initialized the pause menu.");
     }
 
 
@@ -115,6 +112,8 @@ public class GameManager : MonoBehaviour
         // [Jinyang.Li] Score-slot multiplier feedback.
         if (!Mathf.Approximately(slot.multiplier, multiplier))
             GameFeedback.Instance?.Burst(CardEffectVisual.Score, slot.transform.position);
+
+
         float scoreBefore = score;
 
         GainScore(GetCurrentPinballScore() * multiplier, slot.transform.position);
@@ -148,12 +147,9 @@ public class GameManager : MonoBehaviour
 
     public void ChangeShopGold(int amount)
     {
-        int previousGold = gold;
-        // Preserve the gold bonus on sales and charge the advertised price on purchases.
-        if (amount > 0) AddGold(amount);
-        else gold += amount;
+        gold += amount;
         // [Jinyang.Li] Gold HUD delta and UI coin burst.
-        GameFeedback.Instance?.ShowGoldChange(gold - previousGold);
+        GameFeedback.Instance?.ShowGoldChange(amount);
     }
 
     public void ChangeBallValue(float amount, Vector3? effectPosition = null, bool forCurrentRound = false)
@@ -207,7 +203,7 @@ public class GameManager : MonoBehaviour
             allRoundsFinished = true;
             ClearRoundEffect();
             UpdateRoundEffectViews(false);
-            UIManager.instance.ShowResults(completedRoundScore, cleared);
+            InGameUIManager.instance.ShowResults(completedRoundScore, cleared);
             return;
         }
 
@@ -215,7 +211,7 @@ public class GameManager : MonoBehaviour
         ClearRoundEffect();
         //RoundEffect Related
         DrawRoundEffect();
-        UIManager.instance.OpenShop();
+        InGameUIManager.instance.OpenShop();
     }
 
 
@@ -223,7 +219,7 @@ public class GameManager : MonoBehaviour
     //Enter Next Round
     public void NextRound() //Button listening
     {
-        if (!UIManager.instance.shop.activeSelf || UIManager.instance.IsShopTransitioning ||
+        if (!InGameUIManager.instance.shop.activeSelf || InGameUIManager.instance.IsShopTransitioning ||
             roundIntroPlaying) return;
         StartCoroutine(StartNextRoundRoutine());
     }
@@ -263,7 +259,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
 
         RoundStarted?.Invoke();
-        UIManager.instance.CloseShop();
+        InGameUIManager.instance.CloseShop();
         GameFeedback.Instance?.ShowRoundChange();
         roundIntroPlaying = false;
     }
@@ -350,6 +346,20 @@ public class GameManager : MonoBehaviour
 
 
     }
+
+    private void InitInstance()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+
 
     //Broadcast a notification
     public void NotifyPinballEnteredSlot(ScoreSlot slot)
@@ -605,7 +615,7 @@ public class GameManager : MonoBehaviour
     {
         if (!Application.isPlaying || allRoundsFinished) return;
 
-        UIManager ui = UIManager.instance;
+        InGameUIManager ui = InGameUIManager.instance;
         if (ui.shop.activeSelf || ui.skillCardTest.activeSelf) return;
 
         RecycleRoundPinballs();

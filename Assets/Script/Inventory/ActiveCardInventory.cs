@@ -9,8 +9,10 @@ public class ActiveCardInventory : MonoBehaviour
 
     private void Awake()
     {
-        instance = this;
+        InitInstance();
     }
+
+
 
     private void Start()
     {
@@ -61,5 +63,17 @@ public class ActiveCardInventory : MonoBehaviour
         }
 
         return false;
+    }
+
+    //InitInstance related
+    private void InitInstance()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
     }
 }

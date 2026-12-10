@@ -1,0 +1,11 @@
+{
+    "runId": "2ffe4c33a5274b5aadf8d470c2fa4c60",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Capacity Expansion",
+            "cardType": "Passive",
+            "description": "Cards you already own can appear in the shop refresh. Unlocking the seventh card slot , but this card can only be placed in the first six card slots"
+        }
+    ]
+}
