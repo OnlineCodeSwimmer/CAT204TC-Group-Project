@@ -1,0 +1,11 @@
+{
+    "runId": "c70b3865d4fb4259bbf013e5ae7c75ec",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Random Luck",
+            "cardType": "Passive",
+            "description": "At the start of each round, randomly select a slot. Pinballs entering that slot score twice as much."
+        }
+    ]
+}

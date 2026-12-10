@@ -2028,7 +2028,7 @@ MonoBehaviour:
   pinballScore: 20
   pinballScoreMultiplier: 1
   temporaryPinballScoreBonus: 0
-  targetScores: c80000002c010000f401000020030000b004000008070000
+  targetScores: c80000002c010000f401000020030000b00400000807000058020000
   currentTargetScore: 0
   score: 0
   spawnPinballPoint: {fileID: 1627868268}

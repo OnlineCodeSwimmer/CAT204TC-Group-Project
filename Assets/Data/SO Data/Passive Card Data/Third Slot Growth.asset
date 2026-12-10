@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Third Slot Growth
   m_EditorClassIdentifier: Assembly-CSharp::PassiveCardData
   cardName: C++
-  description: 'Each time a pinball lands in a C slot, gain 5 pinball value for the
-    rest of the round  '
+  description: Each time a pinball lands in the 3rd or 7th slot from the left, gain
+    +5 ball value for the rest of the round
   cardSprite: {fileID: 21300000, guid: dd31c0cfe3ba49c889311d008caf591e, type: 3}
   price: 4
   effectType: 11
