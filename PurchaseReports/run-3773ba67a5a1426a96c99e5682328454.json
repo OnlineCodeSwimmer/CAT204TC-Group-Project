@@ -1,0 +1,11 @@
+{
+    "runId": "3773ba67a5a1426a96c99e5682328454",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Wave After Wave",
+            "cardType": "Passive",
+            "description": "For every 40 pegs hit, one additional standard pinball is spawned"
+        }
+    ]
+}

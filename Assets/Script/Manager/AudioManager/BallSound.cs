@@ -12,10 +12,21 @@ public class BallSound : MonoBehaviour
     private int comboCount = 0;  // Added by Yixiao Tian: Current combo count.
     private int lastClipIndex = -1; // Record the index of the last playback to prevent consecutive repeats.
 
+    // Added by Yixiao Tian: Only hits on objects tagged "Peg" advance the combo pitch.
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Added by Yixiao Tian: Only hits on objects tagged "Peg" advance the combo pitch.
-        if (other.CompareTag("Peg"))
+        TryPlayPegHit(other.gameObject);
+    }
+
+    // Added by Yixiao Tian: Also support physical bounce collisions when Is Trigger is unchecked.
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        TryPlayPegHit(collision.gameObject);
+    }
+
+    private void TryPlayPegHit(GameObject hitObject)
+    {
+        if (hitObject.CompareTag("Peg"))
         {
             AudioClip clip = GetRandomClip();
             if (clip != null && AudioManager.instance != null)
@@ -27,7 +38,7 @@ public class BallSound : MonoBehaviour
         }
     }
 
-    // ¸´¿Ì Wwise µÄ Avoid Repeating Last
+    // Replica Wwise  Avoid Repeating Last
     private AudioClip GetRandomClip()
     {
         if (pegHitClips == null || pegHitClips.Length == 0) return null;

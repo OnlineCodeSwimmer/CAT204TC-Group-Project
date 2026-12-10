@@ -36,6 +36,8 @@ public partial class GameFeedback : MonoBehaviour
     [SerializeField] private Color goldColor = new Color(1f, 0.78f, 0.34f);
     [SerializeField] private Color ballStockColor = new Color(1f, 0.44f, 0.27f);
 
+
+
     // [Jinyang.Li] Unified tarot-style HUD and effect palette.
     private static readonly Vector2 Center = new Vector2(0.5f, 0.5f);
     private static readonly Color Ivory = new Color(1f, 0.96f, 0.84f, 1f);
@@ -1301,6 +1303,19 @@ public partial class GameFeedback : MonoBehaviour
         RectTransform edge = Stretch("Target Reached - Golden Edge Flow", parent != null ? parent : layer);
         edge.SetAsFirstSibling();
         activeEdgeFlow = edge;
+
+        // Added by Yixiao Tian: Read looping clip from AudioManager so it stops automatically when edge is destroyed.
+        if (AudioManager.instance != null && AudioManager.instance.goldenEdgeLoopClip != null)
+        {
+            AudioSource loopSource = edge.gameObject.AddComponent<AudioSource>();
+            loopSource.clip = AudioManager.instance.goldenEdgeLoopClip;
+            loopSource.loop = true;
+            loopSource.volume = AudioManager.instance.goldenEdgeVolume;
+            loopSource.spatialBlend = 0f;
+            loopSource.Play();
+        }
+
+
         Canvas.ForceUpdateCanvases();
 
         Image[] rules =

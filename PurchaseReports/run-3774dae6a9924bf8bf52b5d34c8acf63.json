@@ -1,0 +1,29 @@
+{
+    "runId": "3774dae6a9924bf8bf52b5d34c8acf63",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Focus",
+            "cardType": "Passive",
+            "description": "Pinballs are more likely to land in the outer slots"
+        },
+        {
+            "round": 2,
+            "cardName": "Back to Battle",
+            "cardType": "Passive",
+            "description": "There is a 5% chance that the pinball is re-launched each time it enters a slot"
+        },
+        {
+            "round": 2,
+            "cardName": "C++",
+            "cardType": "Passive",
+            "description": "Each time a pinball lands in the 3rd or 7th slot from the left, gain +5 ball value for the rest of the round"
+        },
+        {
+            "round": 2,
+            "cardName": "The Hermit (Active)",
+            "cardType": "Active",
+            "description": "Pinballs that land in a slot this round have a 10% chance to launch again"
+        }
+    ]
+}

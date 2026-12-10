@@ -1,0 +1,23 @@
+{
+    "runId": "3f3a8417781d4f6b9210354ba67e964a",
+    "inventoryEntries": [
+        {
+            "round": 1,
+            "cardName": "Capacity Expansion",
+            "cardType": "Passive",
+            "description": "Cards you already own can appear in the shop refresh. Unlocking the seventh card slot , but this card can only be placed in the first six card slots"
+        },
+        {
+            "round": 1,
+            "cardName": "Random Luck",
+            "cardType": "Passive",
+            "description": "At the start of each round, randomly select a slot. Pinballs entering that slot score twice as much."
+        },
+        {
+            "round": 2,
+            "cardName": "The Adventurer",
+            "cardType": "Passive",
+            "description": "First pinball entering the slot each turn gains ×10 score multiplier."
+        }
+    ]
+}

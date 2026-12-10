@@ -15,6 +15,11 @@ public class AudioManager : MonoBehaviour
     public float maxPitch = 2.0f;    // Added by Yixiao Tian: Maximum pitch.
     public float pitchJitter = 0.03f; // Added by Yixiao Tian: Slight random pitch variation per hit.
 
+    [Header("Effect Loop Audio")]
+    public AudioClip goldenEdgeLoopClip; // Added by Yixiao Tian: Looping SFX for golden edge flow.
+    [Range(0f, 1f)] public float goldenEdgeVolume = 0.5f;
+
+
     public void Awake()
     {
         InitInstance();
