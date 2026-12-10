@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Hit40AddOnePinBall
   m_EditorClassIdentifier: Assembly-CSharp::PassiveCardData
   cardName: Wave After Wave
-  description: For every 40 pegs hit, one additional standard marble is spawned
+  description: For every 40 pegs hit, one additional standard pinball is spawned
   cardSprite: {fileID: 21300000, guid: 7003d3ec8d8f43d6a536cef765ce7a82, type: 3}
   price: 4
   effectType: 4
