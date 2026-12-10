@@ -8,8 +8,8 @@ using UnityEngine.InputSystem;
 
 public class GlobalUIButtonSound : MonoBehaviour
 {
-    public AudioClip defaultHoverSound; // 全局默认悬停音效
-    public AudioClip defaultClickSound; // 全局默认点击音效
+    public AudioClip defaultHoverSound; // Added by Yixiao Tian: Default hover sound effect for all buttons.
+    public AudioClip defaultClickSound; // Added by Yixiao Tian: Default click sound effect for all buttons.
 
     private Button lastHoveredButton;
     private readonly List<RaycastResult> raycastResults = new List<RaycastResult>();
@@ -23,7 +23,7 @@ public class GlobalUIButtonSound : MonoBehaviour
 
         Button currentButton = GetHoveredButton(pointerPos);
 
-        // 1. 检测鼠标悬停到新按钮
+        // Added by Yixiao Tian: Detect when the pointer moves onto a different button.
         if (currentButton != lastHoveredButton)
         {
             if (currentButton != null && !HasCustomSound(currentButton))
@@ -33,7 +33,7 @@ public class GlobalUIButtonSound : MonoBehaviour
             lastHoveredButton = currentButton;
         }
 
-        // 2. 检测鼠标左键点击按钮
+        // Added by Yixiao Tian: Detect a left mouse button click on the hovered button.
         if (isClickDown && currentButton != null && !HasCustomSound(currentButton))
         {
             AudioManager.instance.PlayGlobalSFX(defaultClickSound);
@@ -52,7 +52,7 @@ public class GlobalUIButtonSound : MonoBehaviour
 
         if (raycastResults.Count > 0)
         {
-            // 检测鼠标最顶层命中的 UI 是否属于某个可交互的 Button
+            // Added by Yixiao Tian: Check whether the topmost UI hit belongs to an interactable button.
             Button btn = raycastResults[0].gameObject.GetComponentInParent<Button>();
             if (btn != null && btn.interactable)
             {
@@ -62,7 +62,7 @@ public class GlobalUIButtonSound : MonoBehaviour
         return null;
     }
 
-    // 如果某个按钮单独挂了 UIButtonSound，则跳过全局默认音效，避免声音重叠
+    // Added by Yixiao Tian: Skip the default sound for buttons with UIButtonSound to avoid overlapping audio.
     private bool HasCustomSound(Button btn)
     {
         return btn.GetComponent<UIButtonSound>() != null;

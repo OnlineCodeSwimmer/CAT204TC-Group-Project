@@ -5,39 +5,41 @@ public class AudioManager : MonoBehaviour
 {
     [HideInInspector] public static AudioManager instance;
 
-    [Header("音频播放器")]
-    public AudioSource comboSource;  // 新增：专门播弹珠连击音效
+    [Header("Audio Players")]
+    public AudioSource comboSource;  // Added by Yixiao Tian: Pinball combo sound effect player.
+    public AudioSource commonSource; // Added by Yixiao Tian: Persistent player for UI and global sound effects.
 
-    [Header("连击音高设置")]
-    public float basePitch = 1.0f;   // 新增：初始音高
-    public float pitchStep = 0.06f;  // 新增：每次连击升高的幅度
-    public float maxPitch = 2.0f;    // 新增：最高音高限制
-
-    public AudioSource commonSource; // 新增：用于播放 UI 和全局音效的常驻播放器
+    [Header("Combo Pitch Settings")]
+    public float basePitch = 1.0f;   // Added by Yixiao Tian: Starting pitch.
+    public float pitchStep = 0.06f;  // Added by Yixiao Tian: Pitch increase for each consecutive hit.
+    public float maxPitch = 2.0f;    // Added by Yixiao Tian: Maximum pitch.
+    public float pitchJitter = 0.03f; // Added by Yixiao Tian: Slight random pitch variation per hit.
 
     public void Awake()
     {
-        instance = this;
+        InitInstance();
     }
 
-    // 新增：根据连击数动态升调播放
-    public void PlayComboSFX(AudioClip clip, int comboCount)
+    // Added by Yixiao Tian: Increase the playback pitch based on the combo count.
+    public void PlayComboSFX(AudioClip clip, int comboCount, float volumeScale = 1.0f)
     {
         if (comboSource == null || clip == null) return;
 
-        float targetPitch = Mathf.Min(basePitch + comboCount * pitchStep, maxPitch);
+        float randomOffset = Random.Range(-pitchJitter, pitchJitter);
+        float targetPitch = Mathf.Min(basePitch + comboCount * pitchStep + randomOffset, maxPitch);
+
         comboSource.pitch = targetPitch;
-        comboSource.PlayOneShot(clip);
+        comboSource.PlayOneShot(clip, volumeScale);
     }
 
-    // 新增：专门给 UIButtonSound 等脚本调用的方法
+    // Added by Yixiao Tian: Play shared sound effects requested by scripts such as UIButtonSound.
     public void PlayGlobalSFX(AudioClip clip)
     {
         if (commonSource == null || clip == null) return;
         commonSource.PlayOneShot(clip);
     }
 
-    // 原有的三个方法保持不变
+    // Added by Yixiao Tian: Existing methods for sound effects and looping audio.
     public void PlaySFX(AudioSource source, AudioClip clip)
     {
         source.PlayOneShot(clip);
@@ -53,4 +55,16 @@ public class AudioManager : MonoBehaviour
         source.Stop();
     }
 
+    //Init Related
+    private void InitInstance()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
 }
