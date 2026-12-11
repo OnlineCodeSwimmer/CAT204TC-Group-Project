@@ -2030,7 +2030,7 @@ MonoBehaviour:
   pinballScore: 20
   pinballScoreMultiplier: 1
   temporaryPinballScoreBonus: 0
-  targetScores: c80000002c010000f401000020030000b00400000807000058020000
+  targetScores: c80000002c010000f401000020030000b004000008070000
   currentTargetScore: 0
   score: 0
   spawnPinballPoint: {fileID: 1627868268}
@@ -2065,7 +2065,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 336010772}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8dd1d094b6a484b4f86c70ceaca8ea29, type: 3}
   m_Name: 
